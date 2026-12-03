@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Салон краси — волосся, нігті, обличчя</title>
+<meta name="description" content="Салон краси: жіночі стрижки, укладки й догляд за волоссям, манікюр і педикюр, догляд за шкірою обличчя, оформлення брів і макіяж. Опис процедур, вартість і онлайн-заявка на запис.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокійний, теплий, конкретний — як добра адміністраторка, що все пояснює.
+   IDEA: студія як аркушик-меню доглядового ритуалу: м'які арки дзеркал, ваза, флакони.
+   PICTURE: ілюстровані натюрморти в арках (місця під реальні фото салону).
+   COLOUR/TYPE: молочний, кремово-бежевий, пудровий, taupe, графітово-коричневий текст; Cormorant Garamond + Manrope.
+   LAYOUT: кожна секція має власну композицію; на телефоні — одна колонка і закріплена кнопка запису. */
+:root{color-scheme:light;--milk:#FBF8F4;--cream:#F2EAE1;--powder:#EBD8D0;--taupe:#9C8676;--taupe-d:#7A6557;--ink:#3A302B;--soft:#6E625B;--line:#E2D6CB;--r:18px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--milk);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance;color:var(--ink)}
+h2{font-size:clamp(32px,4.2vw,48px)}h3{font-size:clamp(22px,2.2vw,26px);font-weight:600}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.lead{font-size:clamp(16.5px,1.4vw,18.5px);color:var(--soft);max-width:62ch}
+.kick{font-size:14px;color:var(--taupe-d);font-weight:600;margin-bottom:14px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--milk);font:600 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.btn:hover{background:var(--taupe-d);border-color:var(--taupe-d)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--milk)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:14px}
+:focus-visible{outline:2px solid var(--taupe-d);outline-offset:3px}
+.ph{font-size:13px;color:var(--taupe-d);display:inline-flex;gap:6px;align-items:center}
+.ph::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--taupe)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== ШАПКА ===== -->
+<style>
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--milk) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.sc{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,18px);max-width:calc(1240px + 10vw)}
+.logo{font:500 26px "Cormorant Garamond",serif;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.logo small{font:500 12px Manrope,sans-serif;color:var(--soft);margin-left:8px;letter-spacing:0}
+.nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;font-size:14.5px;color:var(--soft);padding:8px 0;position:relative}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--ink)}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:transparent;cursor:pointer;color:var(--ink)}
+.burger span{display:block;width:18px;height:1.5px;background:currentColor;margin:4px auto;transition:transform .3s,opacity .3s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+@media(max-width:1080px){.nav{gap:16px}.nav a{font-size:14px}}
+@media(max-width:960px){
+ .burger{display:block}.top .btn{display:none}
+ .nav{position:fixed;inset:69px 0 auto 0;flex-direction:column;gap:0;background:var(--milk);padding:8px max(5vw,18px) 24px;border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s}
+ .nav.open{transform:none;opacity:1;visibility:visible}
+ .nav a{font:500 26px "Cormorant Garamond",serif;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--line)}
+ .nav a.on::after{display:none}
+ .nav .btn{display:flex;margin-top:18px;font:600 15px Manrope,sans-serif;color:var(--milk);border-bottom:1px solid var(--ink)}
+}
+@media(min-width:961px){.nav .btn{display:none}}
+</style>
+<header class="top" id="top">
+ <div class="wrap">
+  <a class="logo" href="#hero" aria-label="Салон краси — на початок сторінки">Beauty Studio<small>салон краси</small></a>
+  <nav class="nav" id="nav" aria-label="Основна навігація">
+   <a href="#directions">Послуги</a><a href="#catalog">Ціни</a><a href="#gallery">Роботи</a><a href="#team">Спеціалісти</a><a href="#cosmetics">Косметика</a><a href="#faq">Запитання</a><a href="#contacts">Контакти</a>
+   <a class="btn" href="#booking">Записатися</a>
+  </nav>
+  <a class="btn sm" href="#booking">Записатися</a>
+  <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+ </div>
+</header>
+
+<main>
+<!-- ===== 1. ПЕРШИЙ ЕКРАН ===== -->
+<style>
+.hero{padding:clamp(28px,5vw,64px) max(5vw,18px) clamp(48px,6vw,88px);background:linear-gradient(180deg,var(--milk) 0%,var(--cream) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.02;margin:6px 0 22px}
+.hero h1 em{font-style:italic;color:var(--taupe-d)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.chips a{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;text-decoration:none;background:var(--milk)}
+.chips a:hover{border-color:var(--taupe)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .art{position:relative;aspect-ratio:5/6;max-height:640px;width:100%;justify-self:end}
+.hero .art svg{width:100%;height:100%;display:block}
+.hero .note{position:absolute;left:-18px;bottom:28px;background:var(--milk);border-radius:14px;padding:14px 18px;box-shadow:0 14px 40px -18px rgba(58,48,43,.35);font-size:14px;max-width:240px}
+.hero .note b{display:block;font:600 19px "Cormorant Garamond",serif}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .art{order:-1;aspect-ratio:4/3;max-height:none;justify-self:stretch}.hero .note{left:12px;bottom:12px}}
+</style>
+<section class="hero" id="hero" aria-labelledby="h1">
+ <div class="wrap">
+  <div>
+   <span class="kick">Салон краси · волосся, нігті, обличчя</span>
+   <h1 id="h1">Усе для вашої краси — <em>в одному місці</em></h1>
+   <p class="lead">Стрижки, укладки й догляд за волоссям, манікюр і педикюр, догляд за шкірою, оформлення брів і макіяж. Перед записом можна прочитати, як проходить кожна процедура, і подивитися вартість.</p>
+   <ul class="chips" aria-label="Швидкий перехід до послуг">
+    <li><a href="#catalog" data-tab="hair">Волосся</a></li><li><a href="#catalog" data-tab="nails">Манікюр і педикюр</a></li><li><a href="#catalog" data-tab="face">Обличчя, брови, макіяж</a></li><li><a href="#cosmetics">Косметика для дому</a></li>
+   </ul>
+   <div class="cta"><a class="btn" href="#booking">Записатися</a><a class="btn ghost" href="#catalog">Переглянути послуги й ціни</a></div>
+  </div>
+  <div class="art">
+   <svg viewBox="0 0 500 600" role="img" aria-label="Ілюстрація: світлий інтер'єр салону краси з арковим дзеркалом, кріслом і вазою">
+    <defs>
+     <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4ECE3"/><stop offset="1" stop-color="#E9DDD1"/></linearGradient>
+     <linearGradient id="hm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDFA"/><stop offset=".55" stop-color="#F1E6DC"/><stop offset="1" stop-color="#E2D2C4"/></linearGradient>
+     <linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7D2C9"/><stop offset="1" stop-color="#CFB3A6"/></linearGradient>
+     <clipPath id="arch"><path d="M0 600V250A250 250 0 0 1 500 250V600Z"/></clipPath>
+    </defs>
+    <g clip-path="url(#arch)">
+     <rect width="500" height="600" fill="url(#hw)"/>
+     <path d="M310 0 L500 0 L500 600 L170 600 Z" fill="#FFFFFF" opacity=".28"/>
+     <rect y="470" width="500" height="130" fill="#E3D4C6"/>
+     <rect y="468" width="500" height="3" fill="#D6C4B4"/>
+     <!-- дзеркало -->
+     <path d="M88 420V190a92 92 0 0 1 184 0v230Z" fill="#D9C6B6"/>
+     <path d="M98 412V192a82 82 0 0 1 164 0v220Z" fill="url(#hm)"/>
+     <path d="M170 140 L240 412 H210 L150 150Z" fill="#fff" opacity=".45"/>
+     <!-- консоль -->
+     <rect x="60" y="412" width="250" height="12" rx="3" fill="#BFA595"/>
+     <rect x="74" y="424" width="6" height="64" fill="#BFA595"/><rect x="290" y="424" width="6" height="64" fill="#BFA595"/>
+     <rect x="84" y="372" width="18" height="40" rx="5" fill="#F7F1EA"/><rect x="88" y="362" width="10" height="12" rx="2" fill="#9C8676"/>
+     <rect x="108" y="384" width="26" height="28" rx="8" fill="#E8D3CB"/><rect x="112" y="378" width="18" height="8" rx="3" fill="#CDB2A5"/>
+     <ellipse cx="270" cy="408" rx="26" ry="5" fill="#C9B1A3"/><path d="M248 408c0-16 10-22 22-22s22 6 22 22Z" fill="#F7F1EA"/>
+     <!-- ваза з гілкою -->
+     <path d="M372 470c-18 0-22-30-12-52 6-14 6-24 2-30h20c-4 6-4 16 2 30 10 22 6 52-12 52Z" fill="#F7F1EA"/>
+     <path d="M372 392 C368 330 380 280 410 230" stroke="#8D7A6C" stroke-width="2.5" fill="none"/>
+     <path d="M374 350 C352 320 340 300 334 270" stroke="#8D7A6C" stroke-width="2" fill="none"/>
+     <g fill="#B49C8C"><ellipse cx="410" cy="232" rx="12" ry="6" transform="rotate(-40 410 232)"/><ellipse cx="398" cy="262" rx="12" ry="6" transform="rotate(20 398 262)"/><ellipse cx="388" cy="298" rx="11" ry="5" transform="rotate(-30 388 298)"/><ellipse cx="335" cy="272" rx="11" ry="5" transform="rotate(50 335 272)"/><ellipse cx="346" cy="304" rx="11" ry="5" transform="rotate(-10 346 304)"/></g>
+     <!-- крісло -->
+     <ellipse cx="200" cy="560" rx="120" ry="14" fill="#CDB9A9" opacity=".7"/>
+     <rect x="194" y="500" width="12" height="56" fill="#A38D7E"/><ellipse cx="200" cy="556" rx="46" ry="8" fill="#A38D7E"/>
+     <path d="M120 470c0-80 30-108 80-108s80 28 80 108Z" fill="url(#hc)"/>
+     <rect x="106" y="466" width="188" height="40" rx="20" fill="#D7BFB3"/>
+     <path d="M140 400c10-26 30-34 60-34s50 8 60 34" stroke="#F3E5DD" stroke-width="3" fill="none" opacity=".7"/>
+     <!-- лампа -->
+     <path d="M430 0V120" stroke="#9C8676" stroke-width="1.5"/><path d="M406 140a24 22 0 0 1 48 0Z" fill="#F7F1EA"/><ellipse cx="430" cy="140" rx="24" ry="3" fill="#E3D4C6"/>
+    </g>
+   </svg>
+   <div class="note"><b>Три напрямки догляду</b>Волосся, нігті й обличчя — можна поєднати кілька послуг в одній заявці.</div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 2. ЗНАЙОМСТВО ===== -->
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.facts{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.facts b{font:600 20px "Cormorant Garamond",serif}
+.facts span{color:var(--soft)}
+@media(max-width:800px){.about .wrap{grid-template-columns:1fr}.facts li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band about" id="about" aria-labelledby="about-h">
+ <div class="wrap">
+  <div class="rv">
+   <span class="kick">Про салон</span>
+   <h2 id="about-h">Один простір для волосся, нігтів і обличчя</h2>
+  </div>
+  <div class="rv">
+   <p class="lead">Не потрібно шукати окремих майстрів для стрижки, манікюру й брів. Ми зібрали основні процедури догляду під одним дахом і описали кожну так, щоб до запису ви знали, що на вас чекає.</p>
+   <ul class="facts">
+    <li><b>Що можна зробити</b><span>Стрижку, укладку чи догляд за волоссям; манікюр і педикюр; догляд за шкірою обличчя, оформлення брів, макіяж.</span></li>
+    <li><b>Як обрати</b><span>Кожна процедура має опис: для кого вона, як проходить і чого очікувати після.</span></li>
+    <li><b>Що взяти додому</b><span>Косметику, щоб продовжувати догляд між візитами.</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 3. НАПРЯМКИ ===== -->
+<style>
+.dirs{background:var(--cream)}
+.dirs .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.dcard{background:var(--milk);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.dcard:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(58,48,43,.4)}
+.dcard .pic{aspect-ratio:4/3;border-radius:0 0 50% 50%/0 0 14% 14%;overflow:hidden}
+.dcard .pic svg{width:100%;height:100%;display:block}
+.dcard .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.dcard ul{margin:0 0 8px;padding:0;list-style:none;color:var(--soft);font-size:15px}
+.dcard li::before{content:"— ";color:var(--taupe)}
+.dcard .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}.dcard{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.dcard .pic{aspect-ratio:auto;border-radius:0}}
+@media(max-width:560px){.dcard{grid-template-columns:1fr}.dcard .pic{aspect-ratio:16/9}}
+</style>
+<section class="band dirs" id="directions" aria-labelledby="dirs-h">
+ <div class="wrap">
+  <div class="head rv"><div><span class="kick">Напрямки</span><h2 id="dirs-h">З чого почнемо?</h2></div><p class="lead" style="margin:0">Оберіть напрямок — відкриється список процедур з описами та вартістю.</p></div>
+  <div class="dgrid">
+   <article class="dcard rv">
+    <div class="pic"><svg viewBox="0 0 400 300" role="img" aria-label="Ілюстрація: ножиці, гребінець і фен — догляд за волоссям"><rect width="400" height="300" fill="#EBD8D0"/><circle cx="300" cy="70" r="90" fill="#F4E7E0"/><rect y="230" width="400" height="70" fill="#DCC3B8"/><g transform="translate(70 120) rotate(-18)"><rect width="150" height="22" rx="6" fill="#F7F1EA"/><g fill="#F7F1EA">
+     <rect x="8" y="20" width="4" height="26" rx="2"/><rect x="20" y="20" width="4" height="30" rx="2"/><rect x="32" y="20" width="4" height="30" rx="2"/><rect x="44" y="20" width="4" height="30" rx="2"/><rect x="56" y="20" width="4" height="30" rx="2"/><rect x="68" y="20" width="4" height="30" rx="2"/><rect x="80" y="20" width="4" height="30" rx="2"/><rect x="92" y="20" width="4" height="30" rx="2"/><rect x="104" y="20" width="4" height="30" rx="2"/><rect x="116" y="20" width="4" height="30" rx="2"/><rect x="128" y="20" width="4" height="26" rx="2"/></g></g>
+     <g transform="translate(250 150) rotate(30)" fill="none" stroke="#7A6557" stroke-width="4"><circle cx="-14" cy="60" r="14"/><circle cx="14" cy="60" r="14"/><path d="M-6 48 L10 -50 M6 48 L-10 -50" stroke-linecap="round"/></g>
+     <g transform="translate(120 205)"><rect x="0" y="0" width="120" height="36" rx="18" fill="#9C8676"/><rect x="118" y="6" width="22" height="24" rx="4" fill="#7A6557"/><rect x="20" y="30" width="22" height="52" rx="8" fill="#9C8676"/></g></svg></div>
+    <div class="body"><h3>Волосся</h3><ul><li>Жіночі стрижки</li><li>Укладки</li><li>Догляд за волоссям</li></ul><a class="btn ghost sm" href="#catalog" data-tab="hair">Переглянути процедури</a></div>
+   </article>
+   <article class="dcard rv">
+    <div class="pic"><svg viewBox="0 0 400 300" role="img" aria-label="Ілюстрація: флакони лаку і пилочка — манікюр і педикюр"><rect width="400" height="300" fill="#F2EAE1"/><path d="M0 230h400v70H0z" fill="#E3D4C6"/><circle cx="90" cy="80" r="70" fill="#F8F1EA"/>
+     <g transform="translate(110 120)"><rect x="12" y="0" width="26" height="44" rx="5" fill="#3A302B"/><rect x="0" y="40" width="50" height="70" rx="14" fill="#D9AFA3"/><rect x="8" y="50" width="8" height="40" rx="4" fill="#fff" opacity=".45"/></g>
+     <g transform="translate(180 140)"><rect x="10" y="0" width="22" height="36" rx="5" fill="#9C8676"/><rect x="0" y="32" width="42" height="58" rx="12" fill="#EFE3D9" stroke="#D9C6B6"/></g>
+     <g transform="translate(240 128)"><rect x="12" y="0" width="24" height="40" rx="5" fill="#7A6557"/><rect x="0" y="36" width="48" height="66" rx="13" fill="#B98F82"/><rect x="8" y="46" width="7" height="36" rx="3.5" fill="#fff" opacity=".4"/></g>
+     <rect x="70" y="250" width="240" height="12" rx="6" fill="#C9AE9F" transform="rotate(-6 190 256)"/></svg></div>
+    <div class="body"><h3>Нігті</h3><ul><li>Манікюр</li><li>Педикюр</li></ul><a class="btn ghost sm" href="#catalog" data-tab="nails">Переглянути процедури</a></div>
+   </article>
+   <article class="dcard rv">
+    <div class="pic"><svg viewBox="0 0 400 300" role="img" aria-label="Ілюстрація: пензлі, баночка крему і пудрениця — обличчя, брови, макіяж"><rect width="400" height="300" fill="#E9E0D6"/><rect y="230" width="400" height="70" fill="#D8C7B8"/><circle cx="320" cy="90" r="80" fill="#F3ECE4"/>
+     <g transform="translate(70 70) rotate(12)"><rect x="0" y="40" width="12" height="150" rx="6" fill="#7A6557"/><path d="M-4 44 C-6 10 4 -10 6 -14 C8 -10 18 10 16 44Z" fill="#E7D2C9"/></g>
+     <g transform="translate(108 80) rotate(4)"><rect x="0" y="40" width="10" height="140" rx="5" fill="#3A302B"/><path d="M-3 44 L0 6 L10 6 L13 44Z" fill="#C9AE9F"/></g>
+     <g transform="translate(180 170)"><rect x="0" y="22" width="90" height="56" rx="12" fill="#F8F2EC" stroke="#D9C6B6"/><rect x="-4" y="6" width="98" height="22" rx="8" fill="#B49C8C"/></g>
+     <g transform="translate(280 190)"><ellipse cx="40" cy="34" rx="44" ry="12" fill="#C9AE9F"/><ellipse cx="40" cy="28" rx="44" ry="12" fill="#EBD8D0"/><ellipse cx="40" cy="28" rx="30" ry="7" fill="#DDBFB3"/></g></svg></div>
+    <div class="body"><h3>Обличчя</h3><ul><li>Догляд за шкірою обличчя</li><li>Оформлення брів</li><li>Макіяж</li></ul><a class="btn ghost sm" href="#catalog" data-tab="face">Переглянути процедури</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 4. КАТАЛОГ ===== -->
+<style>
+.cat .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:28px}
+.tabs{display:flex;gap:6px;background:var(--cream);padding:5px;border-radius:999px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;font:600 14.5px Manrope,sans-serif;color:var(--soft);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--milk);color:var(--ink);box-shadow:0 2px 10px -4px rgba(58,48,43,.25)}
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-size:25px;margin-bottom:4px}
+.svc p{margin:0;color:var(--soft);font-size:15px}
+.svc .price{font-size:15px;white-space:nowrap}
+.svc .price b{display:block;font:600 22px "Cormorant Garamond",serif}
+.svc .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.add[aria-pressed=true]{background:var(--powder);border-color:var(--powder);color:var(--ink)}
+.basket{position:sticky;bottom:16px;margin-top:24px;display:none;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--ink);color:var(--milk);padding:12px 12px 12px 24px;border-radius:999px;z-index:5}
+.basket.show{display:flex}
+.basket .btn{background:var(--milk);color:var(--ink);border-color:var(--milk)}
+.cat .ph{margin-top:16px}
+@media(max-width:800px){.cat .head{grid-template-columns:1fr}.svc li{grid-template-columns:1fr;gap:12px}.svc .acts{justify-content:flex-start}.svc .price b{display:inline;margin-right:8px}}
+</style>
+<section class="band cat" id="catalog" aria-labelledby="cat-h">
+ <div class="wrap">
+  <div class="head rv">
+   <div><span class="kick">Послуги та вартість</span><h2 id="cat-h">Каталог процедур</h2></div>
+   <div class="tabs" role="tablist" aria-label="Напрямки послуг">
+    <button role="tab" id="t-hair" aria-controls="svc" aria-selected="true" data-cat="hair">Волосся</button>
+    <button role="tab" id="t-nails" aria-controls="svc" aria-selected="false" data-cat="nails">Нігті</button>
+    <button role="tab" id="t-face" aria-controls="svc" aria-selected="false" data-cat="face">Обличчя</button>
+   </div>
+  </div>
+  <ul class="svc" id="svc" role="tabpanel" aria-labelledby="t-hair"></ul>
+  <p class="ph">Ціни та тривалість ще не затверджені — замініть «Вартість уточнюється» реальними даними.</p>
+  <div class="basket" id="basket" aria-live="polite"><span id="basketTxt"></span><a class="btn sm" href="#booking">Перейти до заявки</a></div>
+ </div>
+</section>
+
+<!-- деталі послуги -->
+<style>
+dialog{border:0;padding:0;border-radius:22px;max-width:min(680px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);background:var(--milk);color:var(--ink);box-shadow:0 40px 90px -30px rgba(58,48,43,.5)}
+dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
+.dlg{padding:clamp(24px,4vw,40px)}
+.dlg .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--milk);cursor:pointer;font-size:20px;color:var(--ink)}
+.dlg h3{font-size:clamp(28px,4vw,36px);margin:4px 50px 12px 0}
+.dlg h4{font:600 14px Manrope,sans-serif;margin:22px 0 6px;color:var(--taupe-d)}
+.dlg ol{margin:0;padding-left:20px}.dlg ol li{margin-bottom:4px}
+.dlg .meta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.dlg .meta span{background:var(--cream);padding:6px 12px;border-radius:999px;font-size:14px}
+.dlg .foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+</style>
+<dialog id="svcDlg" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
+
+<!-- ===== 5. ПЕРЕВАГИ ===== -->
+<style>
+.why{background:var(--powder)}
+.why .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px)}
+.why h2{position:sticky;top:110px}
+.wl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.wl li{background:color-mix(in srgb,var(--milk) 70%,transparent);border-radius:var(--r);padding:26px}
+.wl li:first-child{grid-column:1/-1}
+.wl svg{width:36px;height:36px;margin-bottom:14px;stroke:var(--taupe-d);fill:none;stroke-width:1.4}
+.wl h3{font-size:23px;margin-bottom:6px}.wl p{margin:0;color:var(--soft);font-size:15.5px}
+@media(max-width:800px){.why .wrap{grid-template-columns:1fr}.why h2{position:static}.wl{grid-template-columns:1fr}}
+</style>
+<section class="band why" id="why" aria-labelledby="why-h">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Чому тут зручно</span><h2 id="why-h">Менше пошуків — більше часу на себе</h2></div>
+  <ul class="wl">
+   <li class="rv"><svg viewBox="0 0 36 36"><circle cx="11" cy="18" r="7"/><circle cx="25" cy="18" r="7"/><circle cx="18" cy="10" r="7"/></svg><h3>Три напрямки в одному салоні</h3><p>Манікюр, стрижка, брови — не треба шукати й перевіряти три різні місця. В одній заявці можна вказати кілька послуг, а час адміністратор узгодить з вами.</p></li>
+   <li class="rv"><svg viewBox="0 0 36 36"><rect x="7" y="5" width="22" height="26" rx="3"/><path d="M12 13h12M12 18h12M12 23h7"/></svg><h3>Опис до запису</h3><p>Для кожної процедури — як вона проходить, чого очікувати і як підготуватися.</p></li>
+   <li class="rv"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="12"/><path d="M18 11v14M14 14.5c0-2 8-2 8 1s-8 2-8 5 8 3 8 1"/></svg><h3>Вартість на виду</h3><p>Ціни розміщені поруч із процедурами, тож суму видно ще до запису.</p></li>
+   <li class="rv"><svg viewBox="0 0 36 36"><rect x="6" y="8" width="24" height="22" rx="3"/><path d="M6 14h24M12 5v6M24 5v6M13 21l3 3 6-6"/></svg><h3>Запис без дзвінків</h3><p>Коротка форма: послуга, бажаний день, телефон. Зручно записуватися повторно.</p></li>
+   <li class="rv"><svg viewBox="0 0 36 36"><path d="M13 8h10v4l3 4v14H10V16l3-4z"/><path d="M13 12h10"/></svg><h3>Догляд продовжується вдома</h3><p>Підкажемо засоби, щоб результат процедури тримався довше.</p></li>
+  </ul>
+ </div>
+</section>
+
+<!-- ===== 6. ГАЛЕРЕЯ ===== -->
+<style>
+.gal .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;font:500 14px Manrope,sans-serif;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--milk);border-color:var(--ink)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.rail figure{flex:0 0 clamp(220px,28vw,320px);margin:0;scroll-snap-align:start;cursor:pointer}
+.rail figure:nth-child(3n+2) .ph-img{aspect-ratio:3/4}
+.ph-img{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;display:grid;place-items:center;position:relative}
+.ph-img svg{width:46%;height:auto;opacity:.9}
+.ph-img i{position:absolute;left:12px;bottom:12px;font:500 12.5px Manrope;font-style:normal;background:rgba(251,248,244,.85);padding:4px 10px;border-radius:999px}
+.rail figcaption{font-size:14.5px;margin-top:10px;color:var(--soft)}
+.rail button.open{all:unset;display:block;width:100%;border-radius:var(--r)}
+.rail button.open:focus-visible{outline:2px solid var(--taupe-d);outline-offset:3px}
+.railnav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.railnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--milk);cursor:pointer;font-size:18px;color:var(--ink)}
+#lb .dlg{text-align:center}#lb .ph-img{aspect-ratio:4/3;margin-bottom:14px}#lb .ph-img svg{width:30%}
+</style>
+<section class="band gal" id="gallery" aria-labelledby="gal-h">
+ <div class="wrap">
+  <div class="head rv"><div><span class="kick">Роботи майстрів</span><h2 id="gal-h">Галерея</h2></div>
+   <div class="filters" id="filters" aria-label="Фільтр галереї"></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Фотографії робіт, гортайте вбік"></div>
+  <div class="railnav"><button id="prev" aria-label="Попередні фото">←</button><button id="next" aria-label="Наступні фото">→</button></div>
+  <p class="ph">Тут будуть фото реальних робіт салону. Зараз — позначені місця під них, щоб не видавати чужі знімки за власні.</p>
+ </div>
+</section>
+<dialog id="lb" aria-label="Перегляд фото"><div class="dlg" id="lbBody"></div></dialog>
+
+<!-- ===== 7. СПЕЦІАЛІСТИ ===== -->
+<style>
+.team{background:var(--cream)}
+.team .head{max-width:720px;margin-bottom:40px}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tc .pp{aspect-ratio:3/4;border-radius:999px 999px var(--r) var(--r);background:linear-gradient(180deg,#EFE4DA,#E2D2C4);display:grid;place-items:end center;overflow:hidden;margin-bottom:16px}
+.tc .pp svg{width:70%}
+.tc h3{font-size:23px}.tc .sp{color:var(--taupe-d);font-size:14px;font-weight:600;margin:2px 0 8px}
+.tc p{font-size:15px;color:var(--soft);margin:0 0 14px}
+@media(max-width:1000px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tg{grid-template-columns:1fr}.tc{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:start}.tc .pp{margin:0}}
+</style>
+<section class="band team" id="team" aria-labelledby="team-h">
+ <div class="wrap">
+  <div class="head rv"><span class="kick">Спеціалісти</span><h2 id="team-h">Хто працюватиме з вами</h2><p class="lead">Перш ніж довірити себе майстру, хочеться знати, хто це. Тут будуть фото, досвід і роботи кожного спеціаліста.</p></div>
+  <div class="tg" id="tg"></div>
+  <p class="ph" style="margin-top:22px">Демонстраційні картки: замініть ім'я, фото та опис на реальні дані майстрів.</p>
+ </div>
+</section>
+
+<!-- ===== 8. КОСМЕТИКА ===== -->
+<style>
+.cos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.cos .shelf{aspect-ratio:1/1;border-radius:50% 50% var(--r) var(--r)/40% 40% var(--r) var(--r);overflow:hidden}
+.cos .shelf svg{width:100%;height:100%;display:block}
+.pl{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:12px}
+.pl li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:14px}
+.pl i{width:44px;height:44px;border-radius:50%;background:var(--powder);display:grid;place-items:center;font:600 18px "Cormorant Garamond";font-style:normal}
+.pl b{display:block}.pl span{color:var(--soft);font-size:15px}
+@media(max-width:800px){.cos .wrap{grid-template-columns:1fr}.cos .shelf{aspect-ratio:4/3}}
+</style>
+<section class="band cos" id="cosmetics" aria-labelledby="cos-h">
+ <div class="wrap">
+  <div class="shelf rv">
+   <svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ілюстрація: флакони та баночки косметики на полиці"><rect width="500" height="500" fill="#EFE4DA"/><circle cx="360" cy="140" r="120" fill="#F7EFE8"/><rect y="350" width="500" height="150" fill="#E0CFC0"/><rect y="346" width="500" height="6" fill="#CBB5A4"/>
+    <g transform="translate(70 170)"><rect x="22" y="0" width="16" height="30" rx="3" fill="#7A6557"/><rect x="0" y="28" width="60" height="150" rx="16" fill="#F8F2EC" stroke="#D9C6B6"/><rect x="10" y="80" width="40" height="40" rx="4" fill="#EBD8D0"/></g>
+    <g transform="translate(150 230)"><rect x="18" y="0" width="22" height="20" rx="4" fill="#B49C8C"/><rect x="0" y="18" width="58" height="100" rx="10" fill="#D9AFA3"/></g>
+    <g transform="translate(230 200)"><path d="M18 0h24v24H18z" fill="#3A302B"/><path d="M6 22h48l6 126H0z" fill="#F3E9E0" stroke="#D9C6B6"/></g>
+    <g transform="translate(310 280)"><rect x="0" y="0" width="90" height="22" rx="8" fill="#9C8676"/><rect x="4" y="20" width="82" height="48" rx="12" fill="#F8F2EC" stroke="#D9C6B6"/></g>
+    <g transform="translate(410 220)"><rect x="10" y="0" width="14" height="40" rx="4" fill="#C9AE9F"/><rect x="0" y="36" width="34" height="92" rx="12" fill="#E7D2C9"/></g>
+    <ellipse cx="250" cy="360" rx="210" ry="8" fill="#BFA595" opacity=".35"/></svg>
+  </div>
+  <div class="rv">
+   <span class="kick">Для домашнього догляду</span>
+   <h2 id="cos-h">Щоб результат тримався довше</h2>
+   <p class="lead">Після процедури майстер може порадити, чим продовжити догляд удома. Засоби можна переглянути й придбати в салоні.</p>
+   <ul class="pl">
+    <li><i>В</i><div><b>Для волосся</b><span>Засоби, що підтримують результат стрижки, укладки чи догляду.</span></div></li>
+    <li><i>Н</i><div><b>Для рук і нігтів</b><span>Догляд за шкірою рук і кутикулою між манікюрами.</span></div></li>
+    <li><i>О</i><div><b>Для обличчя</b><span>Щоденний догляд за шкірою, підібраний після консультації.</span></div></li>
+   </ul>
+   <a class="btn ghost" href="#booking" data-comment="Хочу дізнатися про косметику для домашнього догляду">Запитати про засоби</a>
+   <p class="ph" style="margin-top:16px">Асортимент, бренди та ціни будуть додані пізніше.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 9. ЯК ПРОХОДИТЬ ЗАПИС ===== -->
+<style>
+.steps{background:var(--cream)}
+.steps h2{text-align:center;margin-bottom:48px}
+.sl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s;position:relative}
+.sl::before{content:"";position:absolute;top:28px;left:12%;right:12%;height:1px;background:var(--taupe)}
+.sl li{text-align:center;position:relative;counter-increment:s}
+.sl li::before{content:counter(s);display:grid;place-items:center;width:56px;height:56px;margin:0 auto 18px;border-radius:50%;background:var(--milk);border:1px solid var(--taupe);font:500 26px "Cormorant Garamond",serif}
+.sl h3{font-size:22px;margin-bottom:6px}.sl p{color:var(--soft);font-size:15px;margin:0 auto;max-width:28ch}
+@media(max-width:800px){.sl{grid-template-columns:1fr;gap:0}.sl::before{left:28px;right:auto;top:28px;bottom:28px;width:1px;height:auto}.sl li{text-align:left;display:grid;grid-template-columns:56px 1fr;column-gap:18px;padding-bottom:26px}.sl li::before{margin:0;grid-row:span 2}.sl p{margin:0}.steps h2{text-align:left}}
+</style>
+<section class="band steps" id="how" aria-labelledby="how-h">
+ <div class="wrap">
+  <h2 id="how-h" class="rv">Як записатися — чотири кроки</h2>
+  <ol class="sl rv">
+   <li><h3>Оберіть послугу</h3><p>Одну або кілька — у каталогі чи прямо у формі.</p></li>
+   <li><h3>Ознайомтеся з описом</h3><p>Як проходить процедура, чого очікувати, скільки коштує.</p></li>
+   <li><h3>Залиште заявку</h3><p>Або зателефонуйте чи напишіть у месенджер.</p></li>
+   <li><h3>Узгодьте час</h3><p>Адміністратор зв'яжеться і запропонує вільні вікна.</p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ===== 10. ВІДГУКИ ===== -->
+<style>
+.rvw .head{margin-bottom:36px}
+.rg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.rc{border:1px dashed var(--taupe);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--milk)}
+.rc:first-child{background:var(--cream);border-style:solid;border-color:var(--cream)}
+.rc q{font:500 italic clamp(20px,2vw,24px)/1.35 "Cormorant Garamond",serif;quotes:"«" "»";color:var(--soft)}
+.rc .who{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
+.rc .who i{width:40px;height:40px;border-radius:50%;background:var(--powder)}
+@media(max-width:900px){.rg{grid-template-columns:1fr}}
+</style>
+<section class="band rvw" id="reviews" aria-labelledby="rv-h">
+ <div class="wrap">
+  <div class="head rv"><span class="kick">Відгуки</span><h2 id="rv-h">Що кажуть клієнтки</h2></div>
+  <div class="rg rv">
+   <article class="rc"><q>Тут буде відгук клієнтки про процедуру: що робили, як почувалася, чи сподобався результат.</q><div class="who"><i></i><span>Ім'я клієнтки · послуга</span></div></article>
+   <article class="rc"><q>Місце для другого реального відгуку.</q><div class="who"><i></i><span>Ім'я клієнтки · послуга</span></div></article>
+   <article class="rc"><q>Місце для третього реального відгуку.</q><div class="who"><i></i><span>Ім'я клієнтки · послуга</span></div></article>
+  </div>
+  <p class="ph" style="margin-top:20px">Демонстраційні заповнювачі — додайте реальні відгуки з дозволу клієнток.</p>
+ </div>
+</section>
+
+<!-- ===== 11. FAQ ===== -->
+<style>
+.faq{background:var(--cream)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa details:first-child{border-top:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;font:600 21px/1.25 "Cormorant Garamond",serif}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font:300 26px Manrope;color:var(--taupe-d);transition:transform .3s}
+.qa details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.qa p{color:var(--soft);padding-right:24px}
+@media(max-width:800px){.faq .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band faq" id="faq" aria-labelledby="faq-h">
+ <div class="wrap">
+  <div class="rv"><span class="kick">Поширені запитання</span><h2 id="faq-h">Перш ніж записатися</h2><p class="lead" style="margin-top:16px">Не знайшли відповіді? Напишіть у коментарі до заявки — вам відповідять.</p></div>
+  <div class="qa rv">
+   <details open><summary>Як записатися?</summary><p>Заповніть форму внизу сторінки: ім'я, телефон, послуга і бажаний час. Також можна зателефонувати або написати в месенджер — контакти поруч із формою.</p></details>
+   <details><summary>Як дізнатися вартість процедури?</summary><p>Вартість вказана в каталозі поруч із кожною процедурою. Якщо ціна залежить від довжини волосся чи обсягу роботи, адміністратор назве її під час узгодження запису.</p></details>
+   <details><summary>Чи можна записатися на декілька послуг?</summary><p>Так, у формі можна позначити кілька послуг одразу. Адміністратор підбере зручний для вас час.</p></details>
+   <details><summary>Як обрати потрібну процедуру?</summary><p>Відкрийте «Детальніше» біля процедури: там описано, для кого вона і як проходить. Якщо сумніваєтеся, вкажіть у коментарі, чого хочете досягти, — вам допоможуть обрати.</p></details>
+   <details><summary>Чи можна отримати консультацію перед записом?</summary><p>Залиште заявку з позначкою «Потрібна консультація» або поставте запитання в коментарі — адміністратор зв'яжеться з вами.</p></details>
+   <details><summary>Чи буде боляче або некомфортно?</summary><p>Більшість процедур зі списку не болючі. Під час оформлення брів можливе коротке поколювання. Якщо у вас чутлива шкіра чи алергія, обов'язково скажіть про це майстру перед початком.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 12. ЗАПИС І КОНТАКТИ ===== -->
+<style>
+.book .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:start}
+.form{background:var(--cream);border-radius:24px;padding:clamp(22px,4vw,44px)}
+.form h2{margin-bottom:8px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.fg .full{grid-column:1/-1}
+label,.lbl{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+label small{font-weight:400;color:var(--soft)}
+input,select,textarea{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--milk);padding:12px 14px;font:16px Manrope,sans-serif;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--taupe-d);box-shadow:0 0 0 3px rgba(156,134,118,.18)}
+.err{color:#9A4A3A;font-size:13px;min-height:1em;display:block;margin-top:4px}
+[aria-invalid=true]{border-color:#B86A58}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{margin:0;font-weight:500;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--milk);cursor:pointer}
+.picks input{width:18px;min-height:0;height:18px;accent-color:var(--taupe-d);padding:0}
+.picks label:has(input:checked){border-color:var(--taupe-d);background:var(--powder)}
+.submit{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.demo{font-size:13.5px;color:var(--soft);margin:12px 0 0}
+.result{display:none;margin-top:20px;background:var(--milk);border:1px solid var(--taupe);border-radius:16px;padding:20px}
+.result.show{display:block}
+.result pre{white-space:pre-wrap;font:14px/1.5 Manrope;background:var(--cream);padding:12px;border-radius:10px;margin:10px 0}
+.contact dl{margin:24px 0;display:grid;gap:0}
+.contact dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.contact dt{color:var(--soft);font-size:14px}.contact dd{margin:0;font-weight:500}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+@media(max-width:900px){.book .wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.fg{grid-template-columns:1fr}.contact dl div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band book" id="booking" aria-labelledby="bk-h">
+ <div class="wrap">
+  <form class="form rv" id="form" novalidate>
+   <h2 id="bk-h">Запис на процедуру</h2>
+   <p class="lead" style="margin:0">Залиште заявку — адміністратор зв'яжеться з вами, щоб узгодити час.</p>
+   <div class="fg">
+    <div><label for="fName">Ім'я</label><input id="fName" name="name" autocomplete="given-name" required><span class="err" id="eName"></span></div>
+    <div><label for="fPhone">Контактний номер</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required><span class="err" id="ePhone"></span></div>
+    <div class="full"><span class="lbl" id="pickLbl">Бажана послуга <small style="font-weight:400;color:var(--soft)">— можна кілька</small></span><div class="picks" id="picks" role="group" aria-labelledby="pickLbl"></div><span class="err" id="ePick"></span></div>
+    <div><label for="fDate">Бажана дата</label><input id="fDate" name="date" type="date"></div>
+    <div><label for="fTime">Зручний час</label><select id="fTime" name="time"><option value="">Будь-який</option><option>Зранку</option><option>Удень</option><option>Увечері</option></select></div>
+    <div class="full"><label for="fNote">Коментар <small>(необов'язково)</small></label><textarea id="fNote" name="note" placeholder="Наприклад: бажаний майстер, довжина волосся, запитання до процедури"></textarea></div>
+   </div>
+   <div class="submit"><button class="btn" type="submit">Надіслати заявку</button></div>
+   <p class="demo">Демонстраційна форма: заявка поки нікуди не надсилається. Після підключення до системи запису тут з'явиться справжнє підтвердження.</p>
+   <div class="result" id="result" role="status" aria-live="polite"></div>
+  </form>
+  <aside class="contact rv" id="contacts" aria-labelledby="ct-h">
+   <span class="kick">Контакти</span>
+   <h2 id="ct-h">Як нас знайти</h2>
+   <dl>
+    <div><dt>Адреса</dt><dd>Місто, вулиця, будинок — буде додано</dd></div>
+    <div><dt>Телефон</dt><dd>+380 00 000 00 00 — заповнювач</dd></div>
+    <div><dt>Графік</dt><dd>Дні та години роботи — буде додано</dd></div>
+    <div><dt>Месенджери</dt><dd>Telegram / Viber — буде додано</dd></div>
+   </dl>
+   <span class="lbl">Соціальні мережі</span>
+   <div class="soc"><span>Instagram — посилання</span><span>Facebook — посилання</span><span>TikTok — посилання</span></div>
+  </aside>
+ </div>
+</section>
+</main>
+
+<!-- ===== ПІДВАЛ ===== -->
+<style>
+footer{background:var(--cream);border-top:1px solid var(--line);padding:56px max(5vw,18px) 96px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer .logo{font-size:32px}
+footer p{color:var(--soft);font-size:15px;max-width:36ch;margin-top:10px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
+footer h3{font:600 14px Manrope;margin-bottom:12px}
+footer .bottom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:13.5px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mbar{display:none}
+@media(max-width:800px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:8px;transition:transform .3s,opacity .3s}
+ .mbar .btn{flex:1;box-shadow:0 10px 30px -10px rgba(58,48,43,.5)}
+ .mbar.hide{transform:translateY(120%);opacity:0;pointer-events:none}}
+</style>
+<footer>
+ <div class="wrap">
+  <div><a class="logo" href="#hero">Beauty Studio</a><p>Салон краси: волосся, нігті та обличчя в одному просторі, косметика для домашнього догляду.</p><a class="btn sm" href="#booking" style="margin-top:8px;color:var(--milk)">Записатися</a></div>
+  <div><h3>Послуги</h3><ul><li><a href="#catalog" data-tab="hair">Волосся</a></li><li><a href="#catalog" data-tab="nails">Манікюр і педикюр</a></li><li><a href="#catalog" data-tab="face">Обличчя, брови, макіяж</a></li><li><a href="#cosmetics">Косметика</a></li></ul></div>
+  <div><h3>Салон</h3><ul><li><a href="#gallery">Роботи</a></li><li><a href="#team">Спеціалісти</a></li><li><a href="#faq">Запитання</a></li><li><a href="#contacts">Контакти</a></li></ul></div>
+  <div class="bottom"><span>© Салон краси · назва бренду буде визначена</span><a href="#top">Нагору ↑</a></div>
+ </div>
+</footer>
+<div class="mbar" id="mbar"><a class="btn" href="#booking">Записатися</a><a class="btn ghost" href="#catalog" style="background:var(--milk)">Послуги</a></div>
+
+<script>
+{
+const SV=[
+ {id:'cut',cat:'hair',name:'Жіноча стрижка',short:'Нова форма або оновлення звичної — з урахуванням типу та густоти волосся.',
+  who:'Для тих, хто хоче змінити образ або підтримати форму стрижки.',
+  steps:['Розмова з майстром: бажаний результат, звички укладання, фото-приклади','Миття волосся','Стрижка','Сушіння та базове укладання, поради щодо догляду'],
+  expect:'Форма, яку зручно укладати вдома. Майстер підкаже, як часто оновлювати стрижку.',feel:'Процедура безболісна.',prep:'Візьміть фото образів, які подобаються, — так простіше порозумітися з майстром.'},
+ {id:'style',cat:'hair',name:'Укладка',short:'Святкова чи повсякденна укладка під подію або просто для настрою.',
+  who:'Перед подією, фотосесією або коли хочеться бути при параді.',
+  steps:['Обговорення образу та події','Миття і нанесення засобів для укладки','Створення укладки феном, плойкою чи прасками','Фіксація'],
+  expect:'Стійкість залежить від типу волосся та погоди — майстер підкаже, як зберегти укладку довше.',feel:'Безболісно; від гарячих інструментів може бути тепло.',prep:'Повідомте при записі, на яку подію укладка.'},
+ {id:'hcare',cat:'hair',name:'Догляд за волоссям',short:'Процедури для живлення, зволоження та блиску волосся.',
+  who:'Для сухого, ламкого, тьмяного або втомленого волосся.',
+  steps:['Оцінка стану волосся і шкіри голови','Очищення','Нанесення доглядових засобів','Завершення: сушіння, рекомендації для дому'],
+  expect:'Волосся м\'якше й легше розчісується. Для тривалого ефекту зазвичай радять курс і домашній догляд.',feel:'Приємна, розслаблювальна процедура.',prep:'Розкажіть, якими засобами користуєтеся вдома.'},
+ {id:'mani',cat:'nails',name:'Манікюр',short:'Догляд за нігтями й кутикулою, форма та покриття за бажанням.',
+  who:'Для регулярного догляду за руками.',
+  steps:['Зняття попереднього покриття, якщо є','Обробка кутикули та надання форми','Покриття за вашим вибором','Завершальний догляд за шкірою рук'],
+  expect:'Акуратні нігті. Як довго триматиметься покриття, залежить від його виду — майстер підкаже.',feel:'Зазвичай без дискомфорту. Скажіть майстру, якщо щось відчувається неприємно.',prep:'Оберіть колір заздалегідь або доручіть вибір майстру.'},
+ {id:'pedi',cat:'nails',name:'Педикюр',short:'Догляд за нігтями та шкірою стоп, покриття за бажанням.',
+  who:'Для регулярного догляду та охайного вигляду ніг.',
+  steps:['Підготовка та розпарювання','Обробка нігтів і шкіри стоп','Покриття за вашим вибором','Завершальний догляд'],
+  expect:'Доглянуті стопи й нігті.',feel:'Комфортна процедура. Попередьте майстра про чутливі ділянки.',prep:'Візьміть відкрите взуття, якщо плануєте покриття.'},
+ {id:'skin',cat:'face',name:'Догляд за шкірою обличчя',short:'Очищення, зволоження та живлення відповідно до типу шкіри.',
+  who:'Для тих, хто хоче доглянутої, свіжої шкіри та розуміти, як дбати про неї вдома.',
+  steps:['Консультація: тип шкіри, побажання, особливості','Очищення','Доглядові засоби відповідно до стану шкіри','Завершення та рекомендації для домашнього догляду'],
+  expect:'Шкіра виглядає свіжішою та зволоженою. Для стійкого результату важливий регулярний догляд.',feel:'Зазвичай приємна. Обов\'язково скажіть про алергії та чутливість шкіри.',prep:'Бажано прийти без макіяжу.'},
+ {id:'brow',cat:'face',name:'Оформлення брів',short:'Форма, яка пасує обличчю, — корекція й оформлення брів.',
+  who:'Для тих, хто хоче охайні брови з гармонійною формою.',
+  steps:['Підбір форми з урахуванням рис обличчя','Корекція','Завершальний догляд за шкірою'],
+  expect:'Охайні брови у підібраній формі.',feel:'Можливе коротке поколювання під час корекції; почервоніння, якщо з\'явиться, зазвичай швидко минає.',prep:'Не коригуйте брови самостійно перед візитом — майстру потрібна природна форма.'},
+ {id:'mkp',cat:'face',name:'Макіяж',short:'Денний, вечірній чи святковий макіяж під ваш образ і подію.',
+  who:'Перед подією, фотосесією або для натхнення новим образом.',
+  steps:['Обговорення образу та події','Підготовка шкіри','Нанесення макіяжу','Фінальні штрихи і поради, як зберегти його довше'],
+  expect:'Образ, який відповідає події та вашим побажанням.',feel:'Безболісно.',prep:'Повідомте про чутливість очей чи шкіри; принесіть фото образів, що подобаються.'}
+];
+const PRICE='Вартість уточнюється',DUR='Тривалість уточнюється';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const svc=$('#svc'),picks=$('#picks'),dlg=$('#svcDlg'),dlgBody=$('#dlgBody');
+const chosen=new Set();
+let cur='hair';
+
+function renderSvc(){
+ svc.innerHTML=SV.filter(s=>s.cat===cur).map(s=>`<li><div><h3>${s.name}</h3><p>${s.short}</p></div><div class="price"><b>${PRICE}</b>${DUR}</div><div class="acts"><button class="btn ghost sm" data-more="${s.id}">Детальніше</button><button class="btn ghost sm add" data-add="${s.id}" aria-pressed="${chosen.has(s.id)}">${chosen.has(s.id)?'✓ У заявці':'+ До заявки'}</button></div></li>`).join('');
+ svc.setAttribute('aria-labelledby','t-'+cur);
+}
+function setTab(c){cur=c;$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.cat===c));renderSvc()}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.cat)));
+$('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const bs=$$('.tabs button'),i=bs.findIndex(b=>b.dataset.cat===cur),n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();setTab(n.dataset.cat)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-tab]');if(a)setTab(a.dataset.tab)});
+
+picks.innerHTML=SV.map(s=>`<label><input type="checkbox" value="${s.id}">${s.name}</label>`).join('')+`<label><input type="checkbox" value="consult">Потрібна консультація</label>`;
+function sync(){
+ $$('#picks input').forEach(i=>i.checked=chosen.has(i.value));
+ renderSvc();
+ const n=[...chosen].filter(x=>x!=='consult').length;
+ $('#basket').classList.toggle('show',n>0);
+ $('#basketTxt').textContent=n?`У заявці: ${SV.filter(s=>chosen.has(s.id)).map(s=>s.name).join(', ')}`:'';
+}
+function toggle(id,on){(on??!chosen.has(id))?chosen.add(id):chosen.delete(id);sync()}
+picks.addEventListener('change',e=>{toggle(e.target.value,e.target.checked);$('#ePick').textContent=''});
+svc.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),m=e.target.closest('[data-more]');if(a)toggle(a.dataset.add);if(m)openSvc(m.dataset.more)});
+
+function openSvc(id){
+ const s=SV.find(x=>x.id===id);
+ dlgBody.innerHTML=`<button class="x" aria-label="Закрити">×</button><span class="kick">${{hair:'Волосся',nails:'Нігті',face:'Обличчя'}[s.cat]}</span><h3 id="dlgTitle">${s.name}</h3><div class="meta"><span>${PRICE}</span><span>${DUR}</span></div><p style="margin-top:14px">${s.short} ${s.who}</p><h4>Як проходить</h4><ol>${s.steps.map(x=>`<li>${x}</li>`).join('')}</ol><h4>Чого очікувати</h4><p>${s.expect}</p><h4>Відчуття</h4><p>${s.feel}</p><h4>Як підготуватися</h4><p>${s.prep}</p><p class="ph">Загальний опис процедури. Деталі для вашого випадку уточнить майстер.</p><div class="foot"><button class="btn" data-book="${s.id}">Записатися на цю послугу</button><button class="btn ghost" data-close>Повернутися до каталогу</button></div>`;
+ dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
+}
+function closeDlg(d){d.close?d.close():d.removeAttribute('open')}
+[dlg,$('#lb')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x,[data-close]'))closeDlg(d);const b=e.target.closest('[data-book]');if(b){toggle(b.dataset.book,true);closeDlg(d);$('#booking').scrollIntoView();setTimeout(()=>$('#fName').focus({preventScroll:true}),500)}}));
+
+// галерея
+const G=[['mani','Манікюр','Манікюр у ніжних відтінках','#EBD8D0'],['hair','Зачіски','Укладка з легкими хвилями','#E9E0D6'],['mkp','Макіяж','Денний макіяж','#F0E4DC'],['brow','Брови','Оформлення брів','#E3D4C6'],['skin','Догляд','Догляд за шкірою обличчя','#EFE6DC'],['mani','Манікюр','Манікюр з покриттям','#E6D0C6'],['hair','Зачіски','Жіноча стрижка','#ECE2D8'],['mkp','Макіяж','Вечірній макіяж','#E8DAD2'],['brow','Брови','Корекція форми брів','#EDE3D9'],['hair','Зачіски','Святкова укладка','#E4D7CB']];
+const ICON={mani:'<svg viewBox="0 0 60 80"><rect x="20" y="0" width="20" height="30" rx="4" fill="#7A6557"/><rect x="8" y="26" width="44" height="52" rx="13" fill="#C9A398"/></svg>',
+ hair:'<svg viewBox="0 0 80 80" fill="none" stroke="#7A6557" stroke-width="3"><circle cx="28" cy="64" r="10"/><circle cx="52" cy="64" r="10"/><path d="M34 56 52 6M46 56 28 6" stroke-linecap="round"/></svg>',
+ mkp:'<svg viewBox="0 0 40 90"><rect x="14" y="30" width="12" height="60" rx="6" fill="#7A6557"/><path d="M10 34C8 12 18 0 20 0s12 12 10 34Z" fill="#D9B8AC"/></svg>',
+ brow:'<svg viewBox="0 0 90 40" fill="none" stroke="#7A6557" stroke-width="5" stroke-linecap="round"><path d="M6 32C22 10 54 4 84 18"/></svg>',
+ skin:'<svg viewBox="0 0 80 60"><ellipse cx="40" cy="44" rx="36" ry="12" fill="#B49C8C"/><ellipse cx="40" cy="38" rx="36" ry="12" fill="#F8F2EC"/><ellipse cx="40" cy="38" rx="24" ry="7" fill="#E7D2C9"/></svg>'};
+let gf='Усі';
+const cats=['Усі','Манікюр','Зачіски','Макіяж','Брови','Догляд'];
+$('#filters').innerHTML=cats.map(c=>`<button aria-pressed="${c===gf}">${c}</button>`).join('');
+function renderG(){$('#rail').innerHTML=G.map((g,i)=>[g,i]).filter(([g])=>gf==='Усі'||g[1]===gf).map(([g,i])=>`<figure><button class="open" data-g="${i}" aria-label="Відкрити: ${g[2]}"><div class="ph-img" style="background:${g[3]}">${ICON[g[0]]}<i>Місце для фото</i></div></button><figcaption>${g[2]}</figcaption></figure>`).join('');$('#rail').scrollTo({left:0})}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gf=b.textContent;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderG()});
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=G[b.dataset.g];$('#lbBody').innerHTML=`<button class="x" aria-label="Закрити">×</button><div class="ph-img" style="background:${g[3]}">${ICON[g[0]]}</div><h3 style="font-size:28px;margin:0 50px 6px">${g[2]}</h3><p class="ph" style="justify-content:center">Тут буде реальне фото роботи майстра салону</p><div class="foot" style="justify-content:center"><a class="btn" href="#catalog" data-close>Переглянути послуги</a></div>`;const d=$('#lb');d.showModal?d.showModal():d.setAttribute('open','')});
+const step=d=>{const r=$('#rail');r.scrollBy({left:d*(r.clientWidth*.8),behavior:'smooth'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+renderG();
+
+// спеціалісти
+const T=[['Волосся','Стрижки, укладки, догляд за волоссям'],['Нігті','Манікюр і педикюр'],['Обличчя','Догляд за шкірою обличчя'],['Брови та макіяж','Оформлення брів, макіяж']];
+$('#tg').innerHTML=T.map(t=>`<article class="tc rv"><div class="pp"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="46" r="24" fill="#D3BFB0"/><path d="M14 120c4-30 24-44 46-44s42 14 46 44Z" fill="#D3BFB0"/></svg></div><div><span class="ph">Місце для фото</span><h3>Ім'я майстра</h3><div class="sp">${t[0]}</div><p>${t[1]}. Тут буде короткий опис: досвід, у чому спеціалізується.</p><a class="btn ghost sm" href="#booking" data-comment="Хочу записатися до майстра напрямку «${t[0]}»">Записатися до майстра</a></div></article>`).join('');
+
+// коментар із кнопок
+document.addEventListener('click',e=>{const a=e.target.closest('[data-comment]');if(a){const n=$('#fNote');if(!n.value.includes(a.dataset.comment))n.value=(n.value?n.value+'\n':'')+a.dataset.comment}});
+
+// форма
+const today=new Date();$('#fDate').min=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('#fName'),ph=$('#fPhone');let ok=true;
+ const set=(el,err,msg)=>{el&&el.setAttribute('aria-invalid',!!msg);$(err).textContent=msg||'';if(msg)ok=false};
+ set(name,'#eName',name.value.trim().length<2?'Вкажіть, будь ласка, ваше ім\'я':'');
+ set(ph,'#ePhone',ph.value.replace(/\D/g,'').length<10?'Вкажіть номер повністю, щоб із вами змогли зв\'язатися':'');
+ set(null,'#ePick',chosen.size?'':'Оберіть хоча б одну послугу або «Потрібна консультація»');
+ if(!ok){($('[aria-invalid=true]')||picks).focus?.();return}
+ const list=[...chosen].map(id=>id==='consult'?'Консультація':SV.find(s=>s.id===id).name).join(', ');
+ const txt=`Заявка на запис\nІм'я: ${name.value.trim()}\nТелефон: ${ph.value.trim()}\nПослуги: ${list}\nДата: ${$('#fDate').value||'будь-яка'}\nЧас: ${$('#fTime').value||'будь-який'}${$('#fNote').value.trim()?'\nКоментар: '+$('#fNote').value.trim():''}`;
+ const r=$('#result');r.className='result show';
+ r.innerHTML='<b>Заявку не надіслано — це демонстраційна форма.</b><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Поки форма не підключена до системи запису, скопіюйте текст і надішліть його салону в месенджер або зателефонуйте.</p><pre></pre><button type="button" class="btn ghost sm" id="copy">Копіювати заявку</button>';
+ r.querySelector('pre').textContent=txt;
+ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Скопійовано'}catch{$('#copy').textContent='Виділіть текст і скопіюйте вручну'}};
+});
+['fName','fPhone'].forEach(id=>$('#'+id).addEventListener('input',e=>{e.target.removeAttribute('aria-invalid')}));
+
+// меню
+const burger=$('#burger'),nav=$('#nav');
+burger.onclick=()=>{const o=burger.getAttribute('aria-expanded')!=='true';burger.setAttribute('aria-expanded',o);nav.classList.toggle('open',o)};
+nav.addEventListener('click',e=>{if(e.target.closest('a')){burger.setAttribute('aria-expanded','false');nav.classList.remove('open')}});
+
+// шапка, активний пункт, мобільна кнопка
+const secs=['directions','catalog','gallery','team','cosmetics','faq','contacts'].map(id=>document.getElementById(id));
+const onScroll=()=>{$('#top').classList.toggle('sc',scrollY>10);let a=null;for(const s of secs)if(s.getBoundingClientRect().top<160)a=s.id;$$('.nav a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+a))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const vis=new Set();const heroObs=new IntersectionObserver(es=>{es.forEach(en=>en.isIntersecting?vis.add(en.target.id):vis.delete(en.target.id));$('#mbar').classList.toggle('hide',vis.size>0)},{threshold:.05});
+heroObs.observe($('#booking'));heroObs.observe($('#hero'));
+
+// поява секцій
+const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rvObs.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>rvObs.observe(el));
+setTimeout(()=>$$('.rv').forEach(el=>el.classList.add('in')),4000);
+
+sync();
+}
+</script>
+</body>
+</html>
