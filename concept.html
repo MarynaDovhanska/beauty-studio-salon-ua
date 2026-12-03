@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Візуальна концепція — сайт салону краси</title>
+<meta name="description" content="Візуальна концепція сайту салону краси: кольори, шрифти, зображення, іконки та розмітка фокусу уваги на макеті.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2EAE1'/%3E%3Cpath d='M18 52V30a14 14 0 0 1 28 0v22Z' fill='%23EBD8D0' stroke='%237A6557' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--milk:#FBF8F4;--cream:#F2EAE1;--powder:#EBD8D0;--taupe:#9C8676;--taupe-d:#7A6557;--ink:#3A302B;--soft:#6E625B;--line:#E2D6CB}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--milk);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:24px;font-weight:600}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.kick{font-size:14px;color:var(--taupe-d);font-weight:600;display:block;margin-bottom:12px}
+.lead{font-size:clamp(16.5px,1.4vw,18px);color:var(--soft);max-width:64ch}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--taupe);font:500 18px "Cormorant Garamond",serif;margin-right:12px;vertical-align:middle}
+.ph{font-size:13px;color:var(--taupe-d);display:inline-flex;gap:6px;align-items:center}.ph::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--taupe)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Обкладинка -->
+<style>
+.cover{background:linear-gradient(180deg,var(--milk),var(--cream))}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:end}
+.brief{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.brief li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.brief b{font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.toc a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--milk);font-size:14px;text-decoration:none}
+@media(max-width:800px){.cover .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band cover">
+ <div class="wrap">
+  <div>
+   <span class="kick">Модуль 4 · Домашнє завдання №3</span>
+   <h1>Візуальна концепція сайту салону краси</h1>
+   <p class="lead" style="margin-top:18px">Сучасний простір догляду, де в одному місці зібрані процедури для волосся, нігтів і обличчя. Концепція побудована на двох портретах клієнток: тієї, що ходить у салони регулярно й цінує швидкість, і тієї, що хоче спершу розібратися в процедурі та довіряти майстру.</p>
+   <nav class="toc" aria-label="Розділи"><a href="#colors">Кольори</a><a href="#fonts">Шрифти</a><a href="#images">Зображення</a><a href="#icons">Іконки</a><a href="#layout">Фокус на макеті</a><a href="https://beauty-studio-salon-ua.netlify.app/">Прототип сайту ↗</a></nav>
+  </div>
+  <ul class="brief">
+   <li><b>Ніша</b><span>Салон краси: волосся, нігті, обличчя, косметика для дому</span></li>
+   <li><b>Настрій</b><span>Світлий, теплий, спокійний, преміальний без пафосу</span></li>
+   <li><b>Головна дія</b><span>Записатися на одну чи кілька процедур</span></li>
+  </ul>
+ </div>
+</header>
+
+<!-- 1. Кольори -->
+<style>
+.pal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.sw{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--milk)}
+.sw .chip{height:200px;display:flex;align-items:flex-end;padding:18px;font:600 14px Manrope}
+.sw .info{padding:20px}
+.sw .info b{display:block;font:600 24px "Cormorant Garamond",serif}
+.sw code{font:500 14px Manrope;color:var(--taupe-d)}
+.sw p{font-size:15px;color:var(--soft);margin:10px 0 0}
+.extra{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.extra div{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:999px;font-size:14.5px}
+.extra i{width:32px;height:32px;border-radius:50%;border:1px solid var(--line)}
+.ratio{display:flex;height:44px;border-radius:999px;overflow:hidden;margin-top:28px;border:1px solid var(--line);font-size:13px;font-weight:600}
+.ratio span{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+@media(max-width:800px){.pal{grid-template-columns:1fr}.sw .chip{height:110px}}
+</style>
+<section class="band" id="colors" aria-labelledby="c-h">
+ <div class="wrap">
+  <h2 id="c-h"><span class="num">1</span>Кольори</h2>
+  <p class="lead" style="margin-top:14px">Світла тепла основа дає відчуття чистоти й спокою, якого чекають від салону. Темний графіт використовується мало і тому працює як акцент: туди, де він є, дивляться насамперед.</p>
+  <div class="pal">
+   <article class="sw"><div class="chip" style="background:#FBF8F4;color:#3A302B">Основний</div><div class="info"><b>Молочний</b><code>#FBF8F4</code><p>Фон сторінки й карток. Займає найбільше площі, тож задає загальне відчуття світла й охайності.</p></div></article>
+   <article class="sw"><div class="chip" style="background:#EBD8D0;color:#3A302B">Додатковий</div><div class="info"><b>Пудровий</b><code>#EBD8D0</code><p>Фони окремих секцій і вибрані послуги. Додає жіночності, але залишається приглушеним, без «рожевого перебору».</p></div></article>
+   <article class="sw"><div class="chip" style="background:#3A302B;color:#FBF8F4">Акцентний</div><div class="info"><b>Графіт</b><code>#3A302B</code><p>Кнопки «Записатися» та головні заголовки. Найконтрастніший колір на світлому фоні, тому вказує на головну дію.</p></div></article>
+  </div>
+  <div class="extra" aria-label="Допоміжні кольори">
+   <div><i style="background:#F2EAE1"></i>Кремовий <code>#F2EAE1</code> — чергування секцій, підвал</div>
+   <div><i style="background:#9C8676"></i>Taupe <code>#9C8676</code> — тонкі лінії, рубрики</div>
+   <div><i style="background:#6E625B"></i>Другорядний текст <code>#6E625B</code></div>
+  </div>
+  <div class="ratio" aria-label="Пропорції кольорів: 60% основний, 30% додатковий, 10% акцентний">
+   <span style="flex:60;background:#FBF8F4">Основний · 60%</span><span style="flex:30;background:#EBD8D0">Додатковий · 30%</span><span style="flex:10;background:#3A302B;color:#FBF8F4">10%</span>
+  </div>
+ </div>
+</section>
+
+<!-- 2. Шрифти -->
+<style>
+.fonts{background:var(--cream)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.fc{background:var(--milk);border-radius:20px;padding:clamp(22px,3vw,36px)}
+.fc .role{font-size:14px;font-weight:600;color:var(--taupe-d)}
+.fc .name{font:600 22px Manrope;margin:4px 0 18px}
+.fc .big{font-size:clamp(44px,6vw,72px);line-height:1}
+.fc .abc{color:var(--soft);margin:14px 0;font-size:18px;letter-spacing:.02em}
+.fc p.why{font-size:15px;color:var(--soft);margin:16px 0 0;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:800px){.fg{grid-template-columns:1fr}}
+</style>
+<section class="band fonts" id="fonts" aria-labelledby="f-h">
+ <div class="wrap">
+  <h2 id="f-h"><span class="num">2</span>Шрифти</h2>
+  <div class="fg">
+   <article class="fc"><div class="role">Заголовки</div><div class="name">Cormorant Garamond</div>
+    <div class="big" style="font-family:'Cormorant Garamond',serif;font-weight:500">Усе для вашої <em style="color:#7A6557">краси</em></div>
+    <div class="abc" style="font-family:'Cormorant Garamond',serif">Аа Бб Вв Ґґ Єє Її · 0123456789</div>
+    <p class="why">Витончений шрифт із засічками, з характером класичних beauty-брендів. Підтримує кирилицю, на великих розмірах виглядає елегантно.</p></article>
+   <article class="fc"><div class="role">Текст і кнопки</div><div class="name">Manrope</div>
+    <div class="big" style="font-family:Manrope,sans-serif;font-weight:500;font-size:clamp(34px,4.4vw,52px);line-height:1.1">Манікюр, стрижка, брови</div>
+    <div class="abc" style="font-family:Manrope,sans-serif;font-size:16px">Звичайний 400 · <b style="font-weight:500">Середній 500</b> · <b style="font-weight:600">Напівжирний 600</b></div>
+    <p class="why">Чіткий шрифт без засічок. Добре читається на телефоні в описах процедур, цінах і формі запису, тож урівноважує декоративні заголовки.</p></article>
+  </div>
+ </div>
+</section>
+
+<!-- 3. Зображення -->
+<style>
+.ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:36px}
+.ig figure{margin:0;grid-column:span 2}
+.ig figure:first-child{grid-column:span 4;grid-row:span 2}
+.ig .img{aspect-ratio:4/5;border-radius:18px;background:var(--powder);display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden;position:relative}
+.ig figure:first-child .img{aspect-ratio:auto;height:calc(100% - 64px);min-height:300px}
+.ig .img:nth-of-type(1){background:var(--cream)}
+.ig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ig .slot{font-size:14px;color:var(--taupe-d)}
+.ig .slot code{display:block;margin-top:6px;font:500 13px Manrope;color:var(--ink);background:rgba(251,248,244,.75);padding:6px 10px;border-radius:8px}
+.ig figcaption{font-size:14.5px;margin-top:10px}
+.ig figcaption a{color:var(--soft);font-size:13px}
+@media(max-width:800px){.ig{grid-template-columns:1fr 1fr}.ig figure,.ig figure:first-child{grid-column:span 1;grid-row:auto}.ig figure:first-child{grid-column:1/-1}.ig figure:first-child .img{height:auto;aspect-ratio:4/3;min-height:0}}
+</style>
+<section class="band" id="images" aria-labelledby="i-h">
+ <div class="wrap">
+  <h2 id="i-h"><span class="num">3</span>Зображення з Freepik</h2>
+  <p class="lead" style="margin-top:14px">Природне світло, теплі бежеві тони, реалістичні кольори й без надмірної ретуші. Кожне фото відповідає своєму блоку сайту.</p>
+  <div class="ig" id="imgGrid"></div>
+  <p class="ph" style="margin-top:18px">Джерело кожного зображення вказано під ним (Freepik, ліцензія з атрибуцією).</p>
+ </div>
+</section>
+
+<!-- 4. Іконки -->
+<style>
+.icons{background:var(--cream)}
+.icg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.icg article{background:var(--milk);border-radius:20px;padding:28px;text-align:center}
+.icg .ico{width:88px;height:88px;margin:0 auto 16px;border-radius:50%;background:var(--powder);display:grid;place-items:center;overflow:hidden}
+.icg .ico img{width:52px;height:52px;object-fit:contain}
+.icg .ico span{font-size:12px;color:var(--taupe-d);padding:8px}
+.icg b{font:600 22px "Cormorant Garamond",serif;display:block}
+.icg p{font-size:14.5px;color:var(--soft);margin:6px 0 0}
+.icg a{font-size:13px;color:var(--soft)}
+@media(max-width:700px){.icg{grid-template-columns:1fr}}
+</style>
+<section class="band icons" id="icons" aria-labelledby="ic-h">
+ <div class="wrap">
+  <h2 id="ic-h"><span class="num">4</span>Іконки з Flaticon</h2>
+  <p class="lead" style="margin-top:14px">Тонкі лінійні іконки однієї серії. Вони позначають три напрямки салону й повторюють тонкі лінії в дизайні, не відволікаючи від фото.</p>
+  <div class="icg" id="iconGrid"></div>
+ </div>
+</section>
+
+<!-- 5. Фокус на макеті -->
+<style>
+.mock{margin-top:36px;border-radius:22px;border:1px solid var(--line);overflow:hidden;background:var(--milk);box-shadow:0 30px 70px -40px rgba(58,48,43,.45)}
+.bar{display:flex;gap:6px;padding:12px 16px;background:var(--cream);border-bottom:1px solid var(--line)}.bar i{width:10px;height:10px;border-radius:50%;background:#D9C6B6}
+.mhead{display:flex;align-items:center;gap:20px;padding:14px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--soft)}
+.mhead .logo{font:500 22px "Cormorant Garamond",serif;color:var(--ink)}
+.mhead nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}
+.mhero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);padding:clamp(24px,4vw,48px) clamp(16px,4vw,40px);background:linear-gradient(180deg,var(--milk),var(--cream));align-items:center}
+.mhero h3{font:500 clamp(34px,4.6vw,56px)/1.03 "Cormorant Garamond",serif;margin:8px 0 14px}
+.mhero h3 em{color:var(--taupe-d)}
+.mhero p{color:var(--soft);font-size:15px;margin:0 0 16px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}.mchips span{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;background:var(--milk)}
+.mbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;font:600 14px Manrope;border:1px solid var(--ink)}
+.mbtn.p{background:var(--ink);color:var(--milk)}
+.mart{aspect-ratio:5/6;border-radius:50% 50% 0 0/40% 40% 0 0;background:linear-gradient(180deg,#F4ECE3,#E3D4C6);position:relative;overflow:hidden}
+.mart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mart .slot{position:absolute;inset:auto 0 40% 0;text-align:center;font-size:13px;color:var(--taupe-d)}
+/* розмітка */
+.mk{position:relative;outline:2px dashed transparent;outline-offset:6px;border-radius:6px}
+.mk[data-t=focus]{outline-color:#3A302B}
+.mk[data-t=accent]{outline-color:#B5654F}
+.mk[data-t=minor]{outline-color:#9C8676;outline-style:dotted}
+.mk::after{content:attr(data-n);position:absolute;top:-16px;right:-16px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px Manrope;color:#fff;z-index:2}
+.mk[data-t=focus]::after{background:#3A302B}.mk[data-t=accent]::after{background:#B5654F}.mk[data-t=minor]::after{background:#9C8676}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.legend article{border-top:3px solid;padding-top:16px}
+.legend h3{display:flex;align-items:center;gap:10px}
+.legend h3 i{width:12px;height:12px;border-radius:50%}
+.legend ul{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:15px}
+.legend li{margin-bottom:6px}
+.note{font-size:13.5px;color:var(--soft);margin-top:16px}
+@media(max-width:800px){.mhero{grid-template-columns:1fr}.mart{order:-1;aspect-ratio:4/3}.mhead nav{display:none}.legend{grid-template-columns:1fr}}
+</style>
+<section class="band" id="layout" aria-labelledby="l-h">
+ <div class="wrap">
+  <h2 id="l-h"><span class="num">5</span>Акцент, фокус і другорядне на макеті</h2>
+  <p class="lead" style="margin-top:14px">Перший екран прототипу з розміткою. Пунктир показує, куди потрапляє погляд і в якому порядку.</p>
+  <div class="mock" role="img" aria-label="Перший екран сайту з позначеними зонами фокусу, акценту й другорядних елементів">
+   <div class="bar"><i></i><i></i><i></i></div>
+   <div class="mhead"><span class="logo mk" data-t="minor" data-n="3">Beauty Studio</span><nav class="mk" data-t="minor" data-n="3"><span>Послуги</span><span>Ціни</span><span>Роботи</span><span>Спеціалісти</span><span>Контакти</span></nav><span class="mbtn p mk" data-t="accent" data-n="2" style="min-height:34px;padding:0 14px;font-size:12.5px">Записатися</span></div>
+   <div class="mhero">
+    <div>
+     <span style="font-size:13px;color:var(--taupe-d);font-weight:600">Салон краси · волосся, нігті, обличчя</span>
+     <h3 class="mk" data-t="focus" data-n="1">Усе для вашої краси — <em class="mk" data-t="accent" data-n="2">в одному місці</em></h3>
+     <p>Стрижки, укладки, манікюр і педикюр, догляд за шкірою, брови й макіяж. Перед записом можна прочитати про процедуру й подивитися вартість.</p>
+     <div class="mchips mk" data-t="minor" data-n="3"><span>Волосся</span><span>Манікюр і педикюр</span><span>Обличчя</span><span>Косметика</span></div>
+     <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="mbtn p mk" data-t="focus" data-n="1">Записатися</span><span class="mbtn mk" data-t="minor" data-n="3">Переглянути послуги</span></div>
+    </div>
+    <div class="mart mk" data-t="minor" data-n="3" id="heroArt"><span class="slot">Фото інтер'єру з Freepik</span></div>
+   </div>
+  </div>
+  <div class="legend">
+   <article style="border-color:#3A302B"><h3><i style="background:#3A302B"></i>1 · Головний фокус</h3><ul><li>Заголовок «Усе для вашої краси — в одному місці»: найбільший текст на екрані, одразу пояснює, що це за салон.</li><li>Кнопка «Записатися» під ним: єдина темна заливка в першому екрані, тож погляд закінчується на головній дії.</li></ul></article>
+   <article style="border-color:#B5654F"><h3><i style="background:#B5654F"></i>2 · Акцентний колір</h3><ul><li>Графітові кнопки «Записатися» в шапці, на першому екрані й у формі запису.</li><li>Слова «в одному місці» виділені курсивом і кольором: це головна перевага салону.</li></ul></article>
+   <article style="border-color:#9C8676"><h3><i style="background:#9C8676"></i>3 · Другорядне</h3><ul><li>Логотип і меню: дрібний сірий текст, потрібні для навігації, але не перебивають.</li><li>Чипи напрямків і кнопка «Переглянути послуги» без заливки: для тих, хто ще обирає.</li><li>Фото: створює настрій, але світле й м'яке, тож не забирає увагу в тексту.</li></ul></article>
+  </div>
+  <p class="note">Кольори пунктиру — лише для розмітки на цій сторінці, на сайті їх немає.</p>
+ </div>
+</section>
+
+<footer class="band" style="background:var(--cream);padding-block:40px">
+ <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft)">
+  <span>Навчальний проєкт · сайт салону краси</span>
+  <a href="https://beauty-studio-salon-ua.netlify.app/">Відкрити прототип сайту ↗</a>
+ </div>
+</footer>
+
+<script>
+{
+// Заповніть src і author/link, коли зображення та іконки будуть у папці concept-assets/
+const IMAGES=[
+ {block:'Перший екран',q:'beauty salon interior beige',src:'',link:''},
+ {block:'Волосся',q:'woman hair styling salon natural light',src:'',link:''},
+ {block:'Нігті',q:'manicure nude nails',src:'',link:''},
+ {block:'Обличчя',q:'facial skincare treatment spa',src:'',link:''},
+ {block:'Косметика для дому',q:'skincare products beige flat lay',src:'',link:''}
+];
+const ICONS=[
+ {name:'Волосся',use:'Картка напрямку «Волосся»',q:'hair salon',src:'',link:''},
+ {name:'Нігті',use:'Картка напрямку «Нігті»',q:'nail polish',src:'',link:''},
+ {name:'Обличчя',use:'Картка напрямку «Обличчя»',q:'facial mask',src:'',link:''}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('imgGrid').innerHTML=IMAGES.map(i=>`<figure><div class="img">${i.src?`<img src="${esc(i.src)}" alt="${esc(i.block)}: фото з Freepik" loading="lazy">`:`<span class="slot">Місце для фото з Freepik<code>${esc(i.q)}</code></span>`}</div><figcaption><b>${esc(i.block)}</b>${i.link?`<br><a href="${esc(i.link)}">Джерело: Freepik</a>`:''}</figcaption></figure>`).join('');
+document.getElementById('iconGrid').innerHTML=ICONS.map(i=>`<article><div class="ico">${i.src?`<img src="${esc(i.src)}" alt="Іконка: ${esc(i.name)}">`:`<span>Flaticon: ${esc(i.q)}</span>`}</div><b>${esc(i.name)}</b><p>${esc(i.use)}</p>${i.link?`<a href="${esc(i.link)}">Джерело: Flaticon</a>`:''}</article>`).join('');
+if(IMAGES[0].src){const a=document.getElementById('heroArt');a.innerHTML=`<img src="${esc(IMAGES[0].src)}" alt="Інтер'єр салону">`;}
+}
+</script>
+</body>
+</html>
