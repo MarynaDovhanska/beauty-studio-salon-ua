@@ -121,18 +121,17 @@ p{margin:0 0 1em}a{color:inherit}
 
 <!-- 3. Зображення -->
 <style>
-.ig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:36px}
-.ig figure{margin:0;grid-column:span 2}
-.ig figure:first-child{grid-column:span 4;grid-row:span 2}
+.ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.ig figure{margin:0}
+.ig figure:first-child{grid-column:1/-1}
 .ig .img{aspect-ratio:4/5;border-radius:18px;background:var(--powder);display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden;position:relative}
-.ig figure:first-child .img{aspect-ratio:auto;height:calc(100% - 64px);min-height:300px}
-.ig .img:nth-of-type(1){background:var(--cream)}
+.ig figure:first-child .img{aspect-ratio:21/9;background:var(--cream)}
 .ig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ig .slot{font-size:14px;color:var(--taupe-d)}
 .ig .slot code{display:block;margin-top:6px;font:500 13px Manrope;color:var(--ink);background:rgba(251,248,244,.75);padding:6px 10px;border-radius:8px}
 .ig figcaption{font-size:14.5px;margin-top:10px}
 .ig figcaption a{color:var(--soft);font-size:13px}
-@media(max-width:800px){.ig{grid-template-columns:1fr 1fr}.ig figure,.ig figure:first-child{grid-column:span 1;grid-row:auto}.ig figure:first-child{grid-column:1/-1}.ig figure:first-child .img{height:auto;aspect-ratio:4/3;min-height:0}}
+@media(max-width:800px){.ig{grid-template-columns:1fr 1fr}.ig figure:first-child .img{aspect-ratio:4/3}}
 </style>
 <section class="band" id="images" aria-labelledby="i-h">
  <div class="wrap">
