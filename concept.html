@@ -237,7 +237,7 @@ const IMAGES=[
  {block:'Перший екран',q:'beauty salon interior beige',src:'concept-assets/hero-interior.webp',link:'https://www.magnific.com/app/creation/9Zk0fTbNYZ',source:'Freepik / Magnific, згенеровано ШІ'},
  {block:'Волосся',q:'woman hair styling salon natural light',src:'concept-assets/hair.webp',link:'https://www.magnific.com/free-photo/high-angle-beautiful-bride-getting-ready_31116858.htm',source:'Freepik'},
  {block:'Нігті',q:'manicure nude nails',src:'concept-assets/nails.webp',link:'https://www.magnific.com/free-photo/graceful-thin-fingers-girl-with-trendy-pastel-nude-manicure-fluffy-soft-sweater-cute-silver-ring-bow_23359593.htm',source:'Freepik'},
- {block:'Обличчя',q:'facial skincare treatment spa',src:'',link:''},
+ {block:'Обличчя',q:'facial skincare treatment spa',src:'concept-assets/face.webp',pos:'68% 50%',link:'https://www.magnific.com/free-photo/young-woman-mask-face-relaxing-spa-salon_8224736.htm',source:'Freepik'},
  {block:'Косметика для дому',q:'skincare products beige flat lay',src:'',link:''}
 ];
 const ICONS=[
@@ -246,7 +246,7 @@ const ICONS=[
  {name:'Обличчя',use:'Картка напрямку «Обличчя»',q:'facial mask',src:'',link:''}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('imgGrid').innerHTML=IMAGES.map(i=>`<figure><div class="img">${i.src?`<img src="${esc(i.src)}" alt="${esc(i.block)}: фото з Freepik" loading="lazy">`:`<span class="slot">Місце для фото з Freepik<code>${esc(i.q)}</code></span>`}</div><figcaption><b>${esc(i.block)}</b>${i.link?`<br><a href="${esc(i.link)}">Джерело: ${esc(i.source||'Freepik')}</a>`:''}</figcaption></figure>`).join('');
+document.getElementById('imgGrid').innerHTML=IMAGES.map(i=>`<figure><div class="img">${i.src?`<img src="${esc(i.src)}" alt="${esc(i.block)}: фото з Freepik" loading="lazy"${i.pos?` style="object-position:${esc(i.pos)}"`:''}>`:`<span class="slot">Місце для фото з Freepik<code>${esc(i.q)}</code></span>`}</div><figcaption><b>${esc(i.block)}</b>${i.link?`<br><a href="${esc(i.link)}">Джерело: ${esc(i.source||'Freepik')}</a>`:''}</figcaption></figure>`).join('');
 document.getElementById('iconGrid').innerHTML=ICONS.map(i=>`<article><div class="ico">${i.src?`<img src="${esc(i.src)}" alt="Іконка: ${esc(i.name)}">`:`<span>Flaticon: ${esc(i.q)}</span>`}</div><b>${esc(i.name)}</b><p>${esc(i.use)}</p>${i.link?`<a href="${esc(i.link)}">Джерело: Flaticon</a>`:''}</article>`).join('');
 if(IMAGES[0].src){const a=document.getElementById('heroArt');a.innerHTML=`<img src="${esc(IMAGES[0].src)}" alt="Інтер'єр салону">`;}
 }
