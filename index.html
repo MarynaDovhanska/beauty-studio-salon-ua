@@ -491,7 +491,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--taupe-d)
 </style>
 <section class="band book" id="booking" aria-labelledby="bk-h">
  <div class="wrap">
-  <form class="form rv" id="form" novalidate>
+  <form class="form rv" id="form" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+   <input type="hidden" name="form-name" value="booking">
+   <input type="hidden" name="services" id="fServices">
+   <p hidden><label>Не заповнюйте це поле: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
    <h2 id="bk-h">Запис на процедуру</h2>
    <p class="lead" style="margin:0">Залиште заявку — адміністратор зв'яжеться з вами, щоб узгодити час.</p>
    <div class="fg">
@@ -502,8 +505,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--taupe-d)
     <div><label for="fTime">Зручний час</label><select id="fTime" name="time"><option value="">Будь-який</option><option>Зранку</option><option>Удень</option><option>Увечері</option></select></div>
     <div class="full"><label for="fNote">Коментар <small>(необов'язково)</small></label><textarea id="fNote" name="note" placeholder="Наприклад: бажаний майстер, довжина волосся, запитання до процедури"></textarea></div>
    </div>
-   <div class="submit"><button class="btn" type="submit">Надіслати заявку</button></div>
-   <p class="demo">Демонстраційна форма: заявка поки нікуди не надсилається. Після підключення до системи запису тут з'явиться справжнє підтвердження.</p>
+   <div class="submit"><button class="btn" type="submit" id="sendBtn">Надіслати заявку</button></div>
+   <p class="demo">Ваші ім'я та телефон потрібні лише для того, щоб адміністратор зв'язався з вами щодо запису.</p>
    <div class="result" id="result" role="status" aria-live="polite"></div>
   </form>
   <aside class="contact rv" id="contacts" aria-labelledby="ct-h">
@@ -646,8 +649,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-comment]')
 
 // форма
 const today=new Date();$('#fDate').min=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-$('#form').addEventListener('submit',e=>{
+$('#form').addEventListener('submit',async e=>{
  e.preventDefault();
+ if($('#sendBtn').disabled)return;
  const name=$('#fName'),ph=$('#fPhone');let ok=true;
  const set=(el,err,msg)=>{el&&el.setAttribute('aria-invalid',!!msg);$(err).textContent=msg||'';if(msg)ok=false};
  set(name,'#eName',name.value.trim().length<2?'Вкажіть, будь ласка, ваше ім\'я':'');
@@ -656,10 +660,25 @@ $('#form').addEventListener('submit',e=>{
  if(!ok){($('[aria-invalid=true]')||picks).focus?.();return}
  const list=[...chosen].map(id=>id==='consult'?'Консультація':SV.find(s=>s.id===id).name).join(', ');
  const txt=`Заявка на запис\nІм'я: ${name.value.trim()}\nТелефон: ${ph.value.trim()}\nПослуги: ${list}\nДата: ${$('#fDate').value||'будь-яка'}\nЧас: ${$('#fTime').value||'будь-який'}${$('#fNote').value.trim()?'\nКоментар: '+$('#fNote').value.trim():''}`;
- const r=$('#result');r.className='result show';
- r.innerHTML='<b>Заявку не надіслано — це демонстраційна форма.</b><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Поки форма не підключена до системи запису, скопіюйте текст і надішліть його салону в месенджер або зателефонуйте.</p><pre></pre><button type="button" class="btn ghost sm" id="copy">Копіювати заявку</button>';
- r.querySelector('pre').textContent=txt;
- $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Скопійовано'}catch{$('#copy').textContent='Виділіть текст і скопіюйте вручну'}};
+ $('#fServices').value=list;
+ const r=$('#result'),sb=$('#sendBtn');
+ sb.disabled=true;sb.textContent='Надсилаємо…';r.className='result';
+ let sent=false;
+ try{
+  const body=new URLSearchParams(new FormData($('#form'))).toString();
+  const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+  sent=res.ok;
+ }catch{}
+ sb.disabled=false;sb.textContent='Надіслати заявку';r.className='result show';
+ if(sent){
+  r.innerHTML=`<b>Дякуємо, ${name.value.trim().replace(/[&<>"']/g,'')}! Заявку отримано.</b><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Адміністратор зв'яжеться з вами за номером, який ви вказали, щоб узгодити час. Запис вважається підтвердженим після цієї розмови.</p>`;
+  $('#form').reset();chosen.clear();sync();
+ }else{
+  r.innerHTML='<b>Не вдалося надіслати заявку.</b><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Перевірте з\'єднання й спробуйте ще раз. Або скопіюйте текст заявки й надішліть його салону в месенджер.</p><pre></pre><button type="button" class="btn ghost sm" id="copy">Копіювати заявку</button>';
+  r.querySelector('pre').textContent=txt;
+  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Скопійовано'}catch{$('#copy').textContent='Виділіть текст і скопіюйте вручну'}};
+ }
+ r.scrollIntoView({block:'nearest',behavior:'smooth'});
 });
 ['fName','fPhone'].forEach(id=>$('#'+id).addEventListener('input',e=>{e.target.removeAttribute('aria-invalid')}));
 
