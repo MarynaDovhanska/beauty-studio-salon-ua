@@ -243,7 +243,7 @@ const IMAGES=[
 const ICONS=[
  {name:'Волосся',use:'Картка напрямку «Волосся»',q:'hair salon',src:'concept-assets/icon-hair.png?v=2',link:'https://www.flaticon.com/free-icons/hair',credit:'Hair icons created by Magnific — Flaticon'},
  {name:'Нігті',use:'Картка напрямку «Нігті»',q:'nail polish',src:'concept-assets/icon-nails.png',link:'https://www.flaticon.com/free-icons/nail-artist',credit:'Nail-artist icons created by gravisio — Flaticon'},
- {name:'Обличчя',use:'Картка напрямку «Обличчя»',q:'facial mask',src:'concept-assets/icon-face.png',link:'https://www.flaticon.com/free-icons/facial-treatment',credit:'Facial treatment icons created by imaginationlol — Flaticon'}
+ {name:'Обличчя',use:'Картка напрямку «Обличчя»',q:'facial mask',src:'concept-assets/icon-face.png?v=2',link:'https://www.flaticon.com/free-icons/face-mask',credit:'Face mask icons created by imaginationlol — Flaticon'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('imgGrid').innerHTML=IMAGES.map(i=>`<figure><div class="img">${i.src?`<img src="${esc(i.src)}" alt="${esc(i.block)}: фото з Freepik" loading="lazy"${i.pos?` style="object-position:${esc(i.pos)}"`:''}>`:`<span class="slot">Місце для фото з Freepik<code>${esc(i.q)}</code></span>`}</div><figcaption><b>${esc(i.block)}</b>${i.link?`<br><a href="${esc(i.link)}">Джерело: ${esc(i.source||'Freepik')}</a>`:''}</figcaption></figure>`).join('');
