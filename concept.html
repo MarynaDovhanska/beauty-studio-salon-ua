@@ -241,13 +241,13 @@ const IMAGES=[
  {block:'Косметика для дому',q:'skincare products beige flat lay',src:'concept-assets/cosmetics.webp',pos:'50% 70%',link:'https://www.magnific.com/free-ai-image/organic-cosmetic-product-with-dreamy-aesthetic-fresh-background_168935997.htm',source:'Freepik, зображення створене ШІ'}
 ];
 const ICONS=[
- {name:'Волосся',use:'Картка напрямку «Волосся»',q:'hair salon',src:'',link:''},
+ {name:'Волосся',use:'Картка напрямку «Волосся»',q:'hair salon',src:'concept-assets/icon-hair.png',link:'https://www.flaticon.com/free-icons/hair',credit:'Hair icons created by Futuer — Flaticon'},
  {name:'Нігті',use:'Картка напрямку «Нігті»',q:'nail polish',src:'',link:''},
  {name:'Обличчя',use:'Картка напрямку «Обличчя»',q:'facial mask',src:'',link:''}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('imgGrid').innerHTML=IMAGES.map(i=>`<figure><div class="img">${i.src?`<img src="${esc(i.src)}" alt="${esc(i.block)}: фото з Freepik" loading="lazy"${i.pos?` style="object-position:${esc(i.pos)}"`:''}>`:`<span class="slot">Місце для фото з Freepik<code>${esc(i.q)}</code></span>`}</div><figcaption><b>${esc(i.block)}</b>${i.link?`<br><a href="${esc(i.link)}">Джерело: ${esc(i.source||'Freepik')}</a>`:''}</figcaption></figure>`).join('');
-document.getElementById('iconGrid').innerHTML=ICONS.map(i=>`<article><div class="ico">${i.src?`<img src="${esc(i.src)}" alt="Іконка: ${esc(i.name)}">`:`<span>Flaticon: ${esc(i.q)}</span>`}</div><b>${esc(i.name)}</b><p>${esc(i.use)}</p>${i.link?`<a href="${esc(i.link)}">Джерело: Flaticon</a>`:''}</article>`).join('');
+document.getElementById('iconGrid').innerHTML=ICONS.map(i=>`<article><div class="ico">${i.src?`<img src="${esc(i.src)}" alt="Іконка: ${esc(i.name)}">`:`<span>Flaticon: ${esc(i.q)}</span>`}</div><b>${esc(i.name)}</b><p>${esc(i.use)}</p>${i.link?`<a href="${esc(i.link)}">${esc(i.credit||'Джерело: Flaticon')}</a>`:''}</article>`).join('');
 if(IMAGES[0].src){const a=document.getElementById('heroArt');a.innerHTML=`<img src="${esc(IMAGES[0].src)}" alt="Інтер'єр салону">`;}
 }
 </script>
