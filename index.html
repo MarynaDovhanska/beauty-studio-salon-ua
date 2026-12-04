@@ -70,7 +70,7 @@ p{margin:0 0 1em}a{color:inherit}
  <div class="wrap">
   <a class="logo" href="#hero" aria-label="Салон краси — на початок сторінки">Beauty Studio<small>салон краси</small></a>
   <nav class="nav" id="nav" aria-label="Основна навігація">
-   <a href="#directions">Послуги</a><a href="#catalog">Ціни</a><a href="#gallery">Роботи</a><a href="#team">Спеціалісти</a><a href="#cosmetics">Косметика</a><a href="#faq">Запитання</a><a href="#contacts">Контакти</a>
+   <a href="#directions">Послуги</a><a href="#catalog">Ціни</a><a href="#gallery">Роботи</a><a href="#team">Спеціалісти</a><a href="#cosmetics">Косметика</a><a href="/blog/">Блог</a><a href="#faq">Запитання</a><a href="#contacts">Контакти</a>
    <a class="btn" href="#booking">Записатися</a>
   </nav>
   <a class="btn sm" href="#booking">Записатися</a>
@@ -431,6 +431,27 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
  </div>
 </section>
 
+<!-- ===== ПОРАДИ З ДОГЛЯДУ (БЛОГ) ===== -->
+<style>
+.blog .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.bcard{background:var(--milk);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .35s,box-shadow .35s}
+.bcard:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(58,48,43,.4)}
+.bcard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--powder)}
+.bcard>div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bmeta{font-size:13px;color:var(--taupe-d);font-weight:600}
+.bcard p{margin:0;color:var(--soft);font-size:15px}
+.bmore{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.bgrid{grid-template-columns:1fr}}
+</style>
+<section class="band blog" id="blog" aria-labelledby="blog-h">
+ <div class="wrap">
+  <div class="head rv"><div><span class="kick">Блог</span><h2 id="blog-h">Поради з догляду</h2></div><a class="btn ghost" href="/blog/">Усі статті</a></div>
+  <div class="bgrid"><a class="bcard rv" href="/blog/haircut-shape.html"><img src="/assets/img/blog-hair.webp" alt="Майстриня укладає хвилясте волосся клієнтки" loading="lazy" width="900" height="675"><div><span class="bmeta">Волосся · 4 хв</span><h3>Як зберегти форму стрижки між візитами</h3><p>Чому стрижка «розпливається» і кілька простих звичок, які допомагають довше зберегти її охайною.</p><span class="bmore">Читати →</span></div></a><a class="bcard rv" href="/blog/cuticle-care.html"><img src="/assets/img/blog-nails.webp" alt="Рука з нюдовим манікюром на тлі бежевого светра" loading="lazy" width="900" height="675"><div><span class="bmeta">Нігті · 4 хв</span><h3>Догляд за кутикулою й руками між манікюрами</h3><p>Олія, крем і кілька правил, завдяки яким манікюр довше виглядає охайно.</p><span class="bmore">Читати →</span></div></a><a class="bcard rv" href="/blog/face-care-prep.html"><img src="/assets/img/blog-face.webp" alt="Майстриня наносить засіб пензлем на обличчя клієнтки" loading="lazy" width="900" height="675"><div><span class="bmeta">Обличчя · 5 хв</span><h3>Як підготуватися до процедури догляду за обличчям</h3><p>Що розповісти майстру, чого уникати перед візитом і як доглядати за шкірою після.</p><span class="bmore">Читати →</span></div></a></div>
+ </div>
+</section>
+
 <!-- ===== 11. FAQ ===== -->
 <style>
 .faq{background:var(--cream)}
@@ -545,7 +566,7 @@ footer .bottom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20p
  <div class="wrap">
   <div><a class="logo" href="#hero">Beauty Studio</a><p>Салон краси: волосся, нігті та обличчя в одному просторі, косметика для домашнього догляду.</p><a class="btn sm" href="#booking" style="margin-top:8px;color:var(--milk)">Записатися</a></div>
   <div><h3>Послуги</h3><ul><li><a href="#catalog" data-tab="hair">Волосся</a></li><li><a href="#catalog" data-tab="nails">Манікюр і педикюр</a></li><li><a href="#catalog" data-tab="face">Обличчя, брови, макіяж</a></li><li><a href="#cosmetics">Косметика</a></li></ul></div>
-  <div><h3>Салон</h3><ul><li><a href="#gallery">Роботи</a></li><li><a href="#team">Спеціалісти</a></li><li><a href="#faq">Запитання</a></li><li><a href="#contacts">Контакти</a></li></ul></div>
+  <div><h3>Салон</h3><ul><li><a href="#gallery">Роботи</a></li><li><a href="#team">Спеціалісти</a></li><li><a href="/blog/">Блог</a></li><li><a href="#faq">Запитання</a></li><li><a href="#contacts">Контакти</a></li></ul></div>
   <div class="bottom"><span>© Салон краси · назва бренду буде визначена</span><a href="#top">Нагору ↑</a></div>
  </div>
 </footer>
@@ -699,6 +720,7 @@ const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){e
 $$('.rv').forEach(el=>rvObs.observe(el));
 setTimeout(()=>$$('.rv').forEach(el=>el.classList.add('in')),4000);
 
+{const sp=new URLSearchParams(location.search).get('service');if(sp&&(SV.some(s=>s.id===sp)||sp==='consult'))chosen.add(sp);}
 sync();
 }
 </script>
