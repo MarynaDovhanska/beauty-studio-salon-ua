@@ -253,7 +253,7 @@ p{margin:0 0 1em}a{color:inherit}
    </div>
   </div>
   <ul class="svc" id="svc" role="tabpanel" aria-labelledby="t-hair"></ul>
-  <p class="ph">Ціни та тривалість ще не затверджені — замініть «Вартість уточнюється» реальними даними.</p>
+  <p class="ph">«Від» означає, що ціна залежить від довжини волосся. Точну суму назвуть під час узгодження запису.</p>
   <div class="basket" id="basket" aria-live="polite"><span id="basketTxt"></span><a class="btn sm" href="#booking">Перейти до заявки</a></div>
  </div>
 </section>
@@ -309,13 +309,14 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
 .rail figure:nth-child(3n+2) .ph-img{aspect-ratio:3/4}
 .ph-img{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;display:grid;place-items:center;position:relative}
 .ph-img svg{width:46%;height:auto;opacity:.9}
+.ph-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ph-img i{position:absolute;left:12px;bottom:12px;font:500 12.5px Manrope;font-style:normal;background:rgba(251,248,244,.85);padding:4px 10px;border-radius:999px}
 .rail figcaption{font-size:14.5px;margin-top:10px;color:var(--soft)}
 .rail button.open{all:unset;display:block;width:100%;border-radius:var(--r)}
 .rail button.open:focus-visible{outline:2px solid var(--taupe-d);outline-offset:3px}
 .railnav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 .railnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--milk);cursor:pointer;font-size:18px;color:var(--ink)}
-#lb .dlg{text-align:center}#lb .ph-img{aspect-ratio:4/3;margin-bottom:14px}#lb .ph-img svg{width:30%}
+#lb .dlg{text-align:center}#lb .x{z-index:2;background:var(--milk)}#lb .ph-img{aspect-ratio:4/5;height:min(56vh,520px);max-width:100%;margin:0 auto 14px}#lb .ph-img svg{width:30%}
 </style>
 <section class="band gal" id="gallery" aria-labelledby="gal-h">
  <div class="wrap">
@@ -323,7 +324,7 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
    <div class="filters" id="filters" aria-label="Фільтр галереї"></div></div>
   <div class="rail" id="rail" tabindex="0" aria-label="Фотографії робіт, гортайте вбік"></div>
   <div class="railnav"><button id="prev" aria-label="Попередні фото">←</button><button id="next" aria-label="Наступні фото">→</button></div>
-  <p class="ph">Тут будуть фото реальних робіт салону. Зараз — позначені місця під них, щоб не видавати чужі знімки за власні.</p>
+  <p class="ph">Для навчального проєкту використано зображення з Freepik, частину створено ШІ. Це не роботи салону.</p>
  </div>
 </section>
 <dialog id="lb" aria-label="Перегляд фото"><div class="dlg" id="lbBody"></div></dialog>
@@ -334,7 +335,8 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
 .team .head{max-width:720px;margin-bottom:40px}
 .tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .tc .pp{aspect-ratio:3/4;border-radius:999px 999px var(--r) var(--r);background:linear-gradient(180deg,#EFE4DA,#E2D2C4);display:grid;place-items:end center;overflow:hidden;margin-bottom:16px}
-.tc .pp svg{width:70%}
+.tc .pp img{width:100%;height:100%;object-fit:cover;display:block}
+.tc .pp span{place-self:center;font:500 clamp(40px,6vw,76px)/1 "Cormorant Garamond",serif;color:var(--taupe-d)}
 .tc h3{font-size:23px}.tc .sp{color:var(--taupe-d);font-size:14px;font-weight:600;margin:2px 0 8px}
 .tc p{font-size:15px;color:var(--soft);margin:0 0 14px}
 @media(max-width:1000px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -342,9 +344,9 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
 </style>
 <section class="band team" id="team" aria-labelledby="team-h">
  <div class="wrap">
-  <div class="head rv"><span class="kick">Спеціалісти</span><h2 id="team-h">Хто працюватиме з вами</h2><p class="lead">Перш ніж довірити себе майстру, хочеться знати, хто це. Тут будуть фото, досвід і роботи кожного спеціаліста.</p></div>
+  <div class="head rv"><span class="kick">Спеціалісти</span><h2 id="team-h">Хто працюватиме з вами</h2><p class="lead">Перш ніж довірити себе майстру, хочеться знати, хто це. Коротко про кожного майстра: досвід і те, що виходить найкраще.</p></div>
   <div class="tg" id="tg"></div>
-  <p class="ph" style="margin-top:22px">Демонстраційні картки: замініть ім'я, фото та опис на реальні дані майстрів.</p>
+  <p class="ph" style="margin-top:22px">Навчальний проєкт: майстри вигадані, на портретах моделі з Freepik.</p>
  </div>
 </section>
 
@@ -352,7 +354,8 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
 <style>
 .cos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .cos .shelf{aspect-ratio:1/1;border-radius:50% 50% var(--r) var(--r)/40% 40% var(--r) var(--r);overflow:hidden}
-.cos .shelf svg{width:100%;height:100%;display:block}
+.cos .shelf img{width:100%;height:100%;object-fit:cover;display:block}
+.pl .it{display:flex;justify-content:space-between;gap:14px;margin-top:4px}.pl .it em{font-style:normal;color:var(--ink);white-space:nowrap}
 .pl{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:12px}
 .pl li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:14px}
 .pl i{width:44px;height:44px;border-radius:50%;background:var(--powder);display:grid;place-items:center;font:600 18px "Cormorant Garamond";font-style:normal}
@@ -362,25 +365,19 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
 <section class="band cos" id="cosmetics" aria-labelledby="cos-h">
  <div class="wrap">
   <div class="shelf rv">
-   <svg viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ілюстрація: флакони та баночки косметики на полиці"><rect width="500" height="500" fill="#EFE4DA"/><circle cx="360" cy="140" r="120" fill="#F7EFE8"/><rect y="350" width="500" height="150" fill="#E0CFC0"/><rect y="346" width="500" height="6" fill="#CBB5A4"/>
-    <g transform="translate(70 170)"><rect x="22" y="0" width="16" height="30" rx="3" fill="#7A6557"/><rect x="0" y="28" width="60" height="150" rx="16" fill="#F8F2EC" stroke="#D9C6B6"/><rect x="10" y="80" width="40" height="40" rx="4" fill="#EBD8D0"/></g>
-    <g transform="translate(150 230)"><rect x="18" y="0" width="22" height="20" rx="4" fill="#B49C8C"/><rect x="0" y="18" width="58" height="100" rx="10" fill="#D9AFA3"/></g>
-    <g transform="translate(230 200)"><path d="M18 0h24v24H18z" fill="#3A302B"/><path d="M6 22h48l6 126H0z" fill="#F3E9E0" stroke="#D9C6B6"/></g>
-    <g transform="translate(310 280)"><rect x="0" y="0" width="90" height="22" rx="8" fill="#9C8676"/><rect x="4" y="20" width="82" height="48" rx="12" fill="#F8F2EC" stroke="#D9C6B6"/></g>
-    <g transform="translate(410 220)"><rect x="10" y="0" width="14" height="40" rx="4" fill="#C9AE9F"/><rect x="0" y="36" width="34" height="92" rx="12" fill="#E7D2C9"/></g>
-    <ellipse cx="250" cy="360" rx="210" ry="8" fill="#BFA595" opacity=".35"/></svg>
+   <img src="assets/img/cosmetics.jpg" alt="Світлі флакони доглядової косметики серед квітів" loading="lazy" width="1000" height="1000">
   </div>
   <div class="rv">
    <span class="kick">Для домашнього догляду</span>
    <h2 id="cos-h">Щоб результат тримався довше</h2>
    <p class="lead">Після процедури майстер може порадити, чим продовжити догляд удома. Засоби можна переглянути й придбати в салоні.</p>
    <ul class="pl">
-    <li><i>В</i><div><b>Для волосся</b><span>Засоби, що підтримують результат стрижки, укладки чи догляду.</span></div></li>
-    <li><i>Н</i><div><b>Для рук і нігтів</b><span>Догляд за шкірою рук і кутикулою між манікюрами.</span></div></li>
-    <li><i>О</i><div><b>Для обличчя</b><span>Щоденний догляд за шкірою, підібраний після консультації.</span></div></li>
+    <li><i>В</i><div><b>Для волосся</b><span class="it">Зволожувальний шампунь, 250 мл<em>380 ₴</em></span><span class="it">Крем для кінчиків, 100 мл<em>420 ₴</em></span></div></li>
+    <li><i>Н</i><div><b>Для рук і нігтів</b><span class="it">Олія для кутикули, 10 мл<em>190 ₴</em></span><span class="it">Живильний крем для рук, 75 мл<em>260 ₴</em></span></div></li>
+    <li><i>О</i><div><b>Для обличчя</b><span class="it">М'який гель для вмивання, 150 мл<em>340 ₴</em></span><span class="it">Зволожувальний крем, 50 мл<em>560 ₴</em></span></div></li>
    </ul>
    <a class="btn ghost" href="#booking" data-comment="Хочу дізнатися про косметику для домашнього догляду">Запитати про засоби</a>
-   <p class="ph" style="margin-top:16px">Асортимент, бренди та ціни будуть додані пізніше.</p>
+   <p class="ph" style="margin-top:16px">Навчальний проєкт: засоби та ціни вигадані. Фото: Freepik, зображення створене ШІ.</p>
   </div>
  </div>
 </section>
@@ -423,11 +420,11 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
  <div class="wrap">
   <div class="head rv"><span class="kick">Відгуки</span><h2 id="rv-h">Що кажуть клієнтки</h2></div>
   <div class="rg rv">
-   <article class="rc"><q>Тут буде відгук клієнтки про процедуру: що робили, як почувалася, чи сподобався результат.</q><div class="who"><i></i><span>Ім'я клієнтки · послуга</span></div></article>
-   <article class="rc"><q>Місце для другого реального відгуку.</q><div class="who"><i></i><span>Ім'я клієнтки · послуга</span></div></article>
-   <article class="rc"><q>Місце для третього реального відгуку.</q><div class="who"><i></i><span>Ім'я клієнтки · послуга</span></div></article>
+   <article class="rc"><q>Прийшла з фото, а майстер пояснила, що пасуватиме саме моєму волоссю. Стрижка гарно лягає навіть без укладання.</q><div class="who"><i></i><span>Приклад відгуку · стрижка</span></div></article>
+   <article class="rc"><q>Манікюр акуратний, колір допомогли підібрати на місці.</q><div class="who"><i></i><span>Приклад відгуку · манікюр</span></div></article>
+   <article class="rc"><q>Сподобалося, що перед доглядом розпитали про шкіру й алергії.</q><div class="who"><i></i><span>Приклад відгуку · догляд за обличчям</span></div></article>
   </div>
-  <p class="ph" style="margin-top:20px">Демонстраційні заповнювачі — додайте реальні відгуки з дозволу клієнток.</p>
+  <p class="ph" style="margin-top:20px">Це приклади текстів для навчального проєкту, а не справжні відгуки.</p>
  </div>
 </section>
 
@@ -534,13 +531,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--taupe-d)
    <span class="kick">Контакти</span>
    <h2 id="ct-h">Як нас знайти</h2>
    <dl>
-    <div><dt>Адреса</dt><dd>Місто, вулиця, будинок — буде додано</dd></div>
-    <div><dt>Телефон</dt><dd>+380 00 000 00 00 — заповнювач</dd></div>
-    <div><dt>Графік</dt><dd>Дні та години роботи — буде додано</dd></div>
-    <div><dt>Месенджери</dt><dd>Telegram / Viber — буде додано</dd></div>
+    <div><dt>Адреса</dt><dd>м. Київ, вул. Прикладна, 12 (вигадана адреса)</dd></div>
+    <div><dt>Телефон</dt><dd>+380 00 000 00 00 (приклад)</dd></div>
+    <div><dt>Графік</dt><dd>Пн–Сб 9:00–20:00, Нд 10:00–18:00</dd></div>
+    <div><dt>Месенджери</dt><dd>Telegram — незабаром</dd></div>
    </dl>
    <span class="lbl">Соціальні мережі</span>
-   <div class="soc"><span>Instagram — посилання</span><span>Facebook — посилання</span><span>TikTok — посилання</span></div>
+   <div class="soc"><span>Instagram — незабаром</span><span>Facebook — незабаром</span><span>TikTok — незабаром</span></div>
   </aside>
  </div>
 </section>
@@ -567,7 +564,7 @@ footer .bottom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20p
   <div><a class="logo" href="#hero">Beauty Studio</a><p>Салон краси: волосся, нігті та обличчя в одному просторі, косметика для домашнього догляду.</p><a class="btn sm" href="#booking" style="margin-top:8px;color:var(--milk)">Записатися</a></div>
   <div><h3>Послуги</h3><ul><li><a href="#catalog" data-tab="hair">Волосся</a></li><li><a href="#catalog" data-tab="nails">Манікюр і педикюр</a></li><li><a href="#catalog" data-tab="face">Обличчя, брови, макіяж</a></li><li><a href="#cosmetics">Косметика</a></li></ul></div>
   <div><h3>Салон</h3><ul><li><a href="#gallery">Роботи</a></li><li><a href="#team">Спеціалісти</a></li><li><a href="blog/">Блог</a></li><li><a href="#faq">Запитання</a></li><li><a href="#contacts">Контакти</a></li></ul></div>
-  <div class="bottom"><span>© Салон краси · назва бренду буде визначена</span><a href="#top">Нагору ↑</a></div>
+  <div class="bottom"><span>© 2026 Beauty Studio · Навчальний проєкт: ціни, майстри, відгуки та контакти вигадані</span><a href="#top">Нагору ↑</a></div>
  </div>
 </footer>
 <div class="mbar" id="mbar"><a class="btn" href="#booking">Записатися</a><a class="btn ghost" href="#catalog" style="background:var(--milk)">Послуги</a></div>
@@ -608,14 +605,15 @@ const SV=[
   steps:['Обговорення образу та події','Підготовка шкіри','Нанесення макіяжу','Фінальні штрихи і поради, як зберегти його довше'],
   expect:'Образ, який відповідає події та вашим побажанням.',feel:'Безболісно.',prep:'Повідомте про чутливість очей чи шкіри; принесіть фото образів, що подобаються.'}
 ];
-const PRICE='Вартість уточнюється',DUR='Тривалість уточнюється';
+// Навчальні ціни та тривалість: [ціна, тривалість]
+const PR={cut:['від 700 ₴','60 хв'],style:['від 600 ₴','45–60 хв'],hcare:['від 900 ₴','60–90 хв'],mani:['650 ₴','90 хв'],pedi:['800 ₴','90 хв'],skin:['1100 ₴','75 хв'],brow:['450 ₴','45 хв'],mkp:['1200 ₴','60–75 хв']};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const svc=$('#svc'),picks=$('#picks'),dlg=$('#svcDlg'),dlgBody=$('#dlgBody');
 const chosen=new Set();
 let cur='hair';
 
 function renderSvc(){
- svc.innerHTML=SV.filter(s=>s.cat===cur).map(s=>`<li><div><h3>${s.name}</h3><p>${s.short}</p></div><div class="price"><b>${PRICE}</b>${DUR}</div><div class="acts"><button class="btn ghost sm" data-more="${s.id}">Детальніше</button><button class="btn ghost sm add" data-add="${s.id}" aria-pressed="${chosen.has(s.id)}">${chosen.has(s.id)?'✓ У заявці':'+ До заявки'}</button></div></li>`).join('');
+ svc.innerHTML=SV.filter(s=>s.cat===cur).map(s=>`<li><div><h3>${s.name}</h3><p>${s.short}</p></div><div class="price"><b>${PR[s.id][0]}</b>${PR[s.id][1]}</div><div class="acts"><button class="btn ghost sm" data-more="${s.id}">Детальніше</button><button class="btn ghost sm add" data-add="${s.id}" aria-pressed="${chosen.has(s.id)}">${chosen.has(s.id)?'✓ У заявці':'+ До заявки'}</button></div></li>`).join('');
  svc.setAttribute('aria-labelledby','t-'+cur);
 }
 function setTab(c){cur=c;$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.cat===c));renderSvc()}
@@ -637,14 +635,17 @@ svc.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),m=e.targ
 
 function openSvc(id){
  const s=SV.find(x=>x.id===id);
- dlgBody.innerHTML=`<button class="x" aria-label="Закрити">×</button><span class="kick">${{hair:'Волосся',nails:'Нігті',face:'Обличчя'}[s.cat]}</span><h3 id="dlgTitle">${s.name}</h3><div class="meta"><span>${PRICE}</span><span>${DUR}</span></div><p style="margin-top:14px">${s.short} ${s.who}</p><h4>Як проходить</h4><ol>${s.steps.map(x=>`<li>${x}</li>`).join('')}</ol><h4>Чого очікувати</h4><p>${s.expect}</p><h4>Відчуття</h4><p>${s.feel}</p><h4>Як підготуватися</h4><p>${s.prep}</p><p class="ph">Загальний опис процедури. Деталі для вашого випадку уточнить майстер.</p><div class="foot"><button class="btn" data-book="${s.id}">Записатися на цю послугу</button><button class="btn ghost" data-close>Повернутися до каталогу</button></div>`;
+ dlgBody.innerHTML=`<button class="x" aria-label="Закрити">×</button><span class="kick">${{hair:'Волосся',nails:'Нігті',face:'Обличчя'}[s.cat]}</span><h3 id="dlgTitle">${s.name}</h3><div class="meta"><span>${PR[s.id][0]}</span><span>${PR[s.id][1]}</span></div><p style="margin-top:14px">${s.short} ${s.who}</p><h4>Як проходить</h4><ol>${s.steps.map(x=>`<li>${x}</li>`).join('')}</ol><h4>Чого очікувати</h4><p>${s.expect}</p><h4>Відчуття</h4><p>${s.feel}</p><h4>Як підготуватися</h4><p>${s.prep}</p><p class="ph">Загальний опис процедури. Деталі для вашого випадку уточнить майстер.</p><div class="foot"><button class="btn" data-book="${s.id}">Записатися на цю послугу</button><button class="btn ghost" data-close>Повернутися до каталогу</button></div>`;
  dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
 }
 function closeDlg(d){d.close?d.close():d.removeAttribute('open')}
 [dlg,$('#lb')].forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x,[data-close]'))closeDlg(d);const b=e.target.closest('[data-book]');if(b){toggle(b.dataset.book,true);closeDlg(d);$('#booking').scrollIntoView();setTimeout(()=>$('#fName').focus({preventScroll:true}),500)}}));
 
 // галерея
-const G=[['mani','Манікюр','Манікюр у ніжних відтінках','#EBD8D0'],['hair','Зачіски','Укладка з легкими хвилями','#E9E0D6'],['mkp','Макіяж','Денний макіяж','#F0E4DC'],['brow','Брови','Оформлення брів','#E3D4C6'],['skin','Догляд','Догляд за шкірою обличчя','#EFE6DC'],['mani','Манікюр','Манікюр з покриттям','#E6D0C6'],['hair','Зачіски','Жіноча стрижка','#ECE2D8'],['mkp','Макіяж','Вечірній макіяж','#E8DAD2'],['brow','Брови','Корекція форми брів','#EDE3D9'],['hair','Зачіски','Святкова укладка','#E4D7CB']];
+// [іконка, категорія, підпис, тло, фото, джерело]; без фото показується ілюстрація
+const FP='https://www.magnific.com/free-photo/',FA='https://www.magnific.com/free-ai-image/';
+const G=[['mani','Манікюр','Манікюр у ніжних відтінках','#EBD8D0','gal-nails',FP+'graceful-thin-fingers-girl-with-trendy-pastel-nude-manicure-fluffy-soft-sweater-cute-silver-ring-bow_23359593.htm'],['hair','Зачіски','Укладка з легкими хвилями','#E9E0D6','gal-hair',FP+'high-angle-beautiful-bride-getting-ready_31116858.htm'],['skin','Догляд','Догляд за шкірою обличчя','#EFE6DC','gal-face',FP+'top-view-young-beautiful-woman-getting-face-skin-treatment_12112165.htm'],['mkp','Макіяж','Макіяж у рожевих тонах','#F0E4DC','gal-makeup',FA+'beautiful-woman-with-long-hair-pink-makeup_421084448.htm','ai'],['brow','Брови','Оформлення брів','#E3D4C6','gal-brow','https://www.magnific.com/serie/421084674','ai'],['skin','Догляд','Маска для обличчя','#EFE6DC','gal-mask',FP+'young-woman-mask-face-relaxing-spa-salon_8224736.htm'],['hair','Зачіски','Гладке довге волосся','#ECE2D8','gal-hair-sleek',FA+'portrait-beautiful-woman-with-long-sleek-hair_421084694.htm','ai'],['mkp','Макіяж','Сяйливий денний макіяж','#E8DAD2','gal-makeup-glow',FA+'beautiful-woman-with-radiant-skin_421084695.htm','ai'],['hair','Зачіски',"Об'ємна укладка",'#E4D7CB','gal-hair-long',FA+'beautiful-brunette-woman-with-flowing-hair_421084432.htm','ai'],['skin','Догляд','Зволоження шкіри кремом','#EFE6DC','gal-cream',FA+'applying-skincare-cream-face_421084455.htm','ai']];
+const gImg=g=>g[4]?`<img src="assets/img/${g[4]}.jpg" alt="${g[2]}" loading="lazy" width="800" height="1000">`:ICON[g[0]];
 const ICON={mani:'<svg viewBox="0 0 60 80"><rect x="20" y="0" width="20" height="30" rx="4" fill="#7A6557"/><rect x="8" y="26" width="44" height="52" rx="13" fill="#C9A398"/></svg>',
  hair:'<svg viewBox="0 0 80 80" fill="none" stroke="#7A6557" stroke-width="3"><circle cx="28" cy="64" r="10"/><circle cx="52" cy="64" r="10"/><path d="M34 56 52 6M46 56 28 6" stroke-linecap="round"/></svg>',
  mkp:'<svg viewBox="0 0 40 90"><rect x="14" y="30" width="12" height="60" rx="6" fill="#7A6557"/><path d="M10 34C8 12 18 0 20 0s12 12 10 34Z" fill="#D9B8AC"/></svg>',
@@ -653,17 +654,17 @@ const ICON={mani:'<svg viewBox="0 0 60 80"><rect x="20" y="0" width="20" height=
 let gf='Усі';
 const cats=['Усі','Манікюр','Зачіски','Макіяж','Брови','Догляд'];
 $('#filters').innerHTML=cats.map(c=>`<button aria-pressed="${c===gf}">${c}</button>`).join('');
-function renderG(){$('#rail').innerHTML=G.map((g,i)=>[g,i]).filter(([g])=>gf==='Усі'||g[1]===gf).map(([g,i])=>`<figure><button class="open" data-g="${i}" aria-label="Відкрити: ${g[2]}"><div class="ph-img" style="background:${g[3]}">${ICON[g[0]]}<i>Місце для фото</i></div></button><figcaption>${g[2]}</figcaption></figure>`).join('');$('#rail').scrollTo({left:0})}
+function renderG(){$('#rail').innerHTML=G.map((g,i)=>[g,i]).filter(([g])=>gf==='Усі'||g[1]===gf).map(([g,i])=>`<figure><button class="open" data-g="${i}" aria-label="Відкрити: ${g[2]}"><div class="ph-img" style="background:${g[3]}">${gImg(g)}${g[4]?'':'<i>Місце для фото</i>'}</div></button><figcaption>${g[2]}</figcaption></figure>`).join('');$('#rail').scrollTo({left:0})}
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gf=b.textContent;$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderG()});
-$('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=G[b.dataset.g];$('#lbBody').innerHTML=`<button class="x" aria-label="Закрити">×</button><div class="ph-img" style="background:${g[3]}">${ICON[g[0]]}</div><h3 style="font-size:28px;margin:0 50px 6px">${g[2]}</h3><p class="ph" style="justify-content:center">Тут буде реальне фото роботи майстра салону</p><div class="foot" style="justify-content:center"><a class="btn" href="#catalog" data-close>Переглянути послуги</a></div>`;const d=$('#lb');d.showModal?d.showModal():d.setAttribute('open','')});
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=G[b.dataset.g];$('#lbBody').innerHTML=`<button class="x" aria-label="Закрити">×</button><div class="ph-img" style="background:${g[3]}">${gImg(g)}</div><h3 style="font-size:28px;margin:0 50px 6px">${g[2]}</h3><p class="ph" style="justify-content:center">${g[4]?`<span>Фото: ${g[5]?`<a href="${g[5]}" target="_blank" rel="noopener">Freepik</a>`:'Freepik'}${g[6]?', створено ШІ':''}</span>`:'Тут буде фото'}</p><div class="foot" style="justify-content:center"><a class="btn" href="#catalog" data-close>Переглянути послуги</a></div>`;const d=$('#lb');d.showModal?d.showModal():d.setAttribute('open','')});
 const step=d=>{const r=$('#rail');r.scrollBy({left:d*(r.clientWidth*.8),behavior:'smooth'})};
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 renderG();
 
 // спеціалісти
-const T=[['Волосся','Стрижки, укладки, догляд за волоссям'],['Нігті','Манікюр і педикюр'],['Обличчя','Догляд за шкірою обличчя'],['Брови та макіяж','Оформлення брів, макіяж']];
-$('#tg').innerHTML=T.map(t=>`<article class="tc rv"><div class="pp"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="46" r="24" fill="#D3BFB0"/><path d="M14 120c4-30 24-44 46-44s42 14 46 44Z" fill="#D3BFB0"/></svg></div><div><span class="ph">Місце для фото</span><h3>Ім'я майстра</h3><div class="sp">${t[0]}</div><p>${t[1]}. Тут буде короткий опис: досвід, у чому спеціалізується.</p><a class="btn ghost sm" href="#booking" data-comment="Хочу записатися до майстра напрямку «${t[0]}»">Записатися до майстра</a></div></article>`).join('');
+const T=[['Олена Савчук','Волосся','8 років досвіду','Стрижки, які легко укладати вдома, і м\'які природні хвилі.','team-olena'],['Ірина Мельник','Нігті','6 років досвіду','Охайний манікюр і педикюр, спокійні відтінки та акуратна форма.'],['Софія Бондар','Обличчя','7 років досвіду','Догляд за шкірою з детальною консультацією перед процедурою.','team-sofiia'],['Дарина Коваль','Брови та макіяж','5 років досвіду','Природна форма брів і легкий макіяж, у якому ви схожі на себе.']];
+$('#tg').innerHTML=T.map(t=>`<article class="tc rv"><div class="pp">${t[4]?`<img src="assets/img/${t[4]}.jpg" alt="${t[0]}, майстер" loading="lazy" width="600" height="800">`:`<span aria-hidden="true">${t[0].split(' ').map(w=>w[0]).join('')}</span>`}</div><div><h3>${t[0]}</h3><div class="sp">${t[1]} · ${t[2]}</div><p>${t[3]}</p><a class="btn ghost sm" href="#booking" data-comment="Хочу записатися до майстра: ${t[0]}">Записатися до майстра</a></div></article>`).join('');
 
 // коментар із кнопок
 document.addEventListener('click',e=>{const a=e.target.closest('[data-comment]');if(a){const n=$('#fNote');if(!n.value.includes(a.dataset.comment))n.value=(n.value?n.value+'\n':'')+a.dataset.comment}});
