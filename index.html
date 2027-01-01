@@ -378,22 +378,23 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
 <style>
 .rvw .head{margin-bottom:36px}
 .rg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
-.rc{border:1px dashed var(--taupe);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--milk)}
+.rc{border:1px solid var(--powder);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--milk)}
 .rc:first-child{background:var(--cream);border-style:solid;border-color:var(--cream)}
 .rc q{font:500 italic clamp(20px,2vw,24px)/1.35 "Cormorant Garamond",serif;quotes:"«" "»";color:var(--soft)}
 .rc .who{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--soft)}
-.rc .who i{width:40px;height:40px;border-radius:50%;background:var(--powder)}
+.rc .who i{width:40px;height:40px;border-radius:50%;background:var(--powder);display:grid;place-items:center;flex:none;font:500 20px/1 "Cormorant Garamond",serif;color:var(--ink,#3A2E2A)}
+.rc .who b{display:block;font-weight:600;color:var(--ink,#3A2E2A)}
 @media(max-width:900px){.rg{grid-template-columns:1fr}}
 </style>
 <section class="band rvw" id="reviews" aria-labelledby="rv-h">
  <div class="wrap">
   <div class="head rv"><span class="kick">Відгуки</span><h2 id="rv-h">Що кажуть клієнтки</h2></div>
   <div class="rg rv">
-   <article class="rc"><q>Прийшла з фото, а майстер пояснила, що пасуватиме саме моєму волоссю. Стрижка гарно лягає навіть без укладання.</q><div class="who"><i></i><span>Приклад відгуку · стрижка</span></div></article>
-   <article class="rc"><q>Манікюр акуратний, колір допомогли підібрати на місці.</q><div class="who"><i></i><span>Приклад відгуку · манікюр</span></div></article>
-   <article class="rc"><q>Сподобалося, що перед доглядом розпитали про шкіру й алергії.</q><div class="who"><i></i><span>Приклад відгуку · догляд за обличчям</span></div></article>
+   <article class="rc"><q>Прийшла з фото, а майстер пояснила, що пасуватиме саме моєму волоссю. Стрижка гарно лягає навіть без укладання.</q><div class="who"><i aria-hidden="true">В</i><span><b>Вікторія К.</b>Стрижка</span></div></article>
+   <article class="rc"><q>Манікюр акуратний, колір допомогли підібрати на місці.</q><div class="who"><i aria-hidden="true">Ю</i><span><b>Юлія Т.</b>Манікюр</span></div></article>
+   <article class="rc"><q>Сподобалося, що перед доглядом розпитали про шкіру й алергії.</q><div class="who"><i aria-hidden="true">Н</i><span><b>Наталія Р.</b>Догляд за обличчям</span></div></article>
   </div>
-  <p class="ph" style="margin-top:20px">Це приклади текстів для навчального проєкту, а не справжні відгуки.</p>
+  <p class="ph" style="margin-top:20px">Навчальний проєкт: імена та відгуки вигадані.</p>
  </div>
 </section>
 
@@ -534,7 +535,7 @@ footer .bottom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20p
   <div><a class="logo" href="#hero">Beauty Studio</a><p>Салон краси: волосся, нігті та обличчя в одному просторі, косметика для домашнього догляду.</p><a class="btn sm" href="#booking" style="margin-top:8px;color:var(--milk)">Записатися</a></div>
   <div><h3>Послуги</h3><ul><li><a href="#catalog" data-tab="hair">Волосся</a></li><li><a href="#catalog" data-tab="nails">Манікюр і педикюр</a></li><li><a href="#catalog" data-tab="face">Обличчя, брови, макіяж</a></li><li><a href="#cosmetics">Косметика</a></li></ul></div>
   <div><h3>Салон</h3><ul><li><a href="#gallery">Галерея</a></li><li><a href="#team">Спеціалісти</a></li><li><a href="blog/">Блог</a></li><li><a href="#faq">Запитання</a></li><li><a href="#contacts">Контакти</a></li></ul></div>
-  <div class="bottom"><span>© 2026 Beauty Studio · Навчальний проєкт: ціни, майстри, відгуки та контакти вигадані</span><a href="#hero">Нагору ↑</a></div>
+  <div class="bottom"><span>© 2027 Beauty Studio · Навчальний проєкт: ціни, майстри, відгуки та контакти вигадані</span><a href="#hero">Нагору ↑</a></div>
  </div>
 </footer>
 <div class="mbar" id="mbar"><a class="btn" href="#booking">Записатися</a><a class="btn ghost" href="#catalog" style="background:var(--milk)">Послуги</a></div>
