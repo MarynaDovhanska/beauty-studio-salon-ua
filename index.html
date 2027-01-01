@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Салон краси — волосся, нігті, обличчя</title>
+<title>Beauty Studio — салон краси: волосся, нігті, обличчя</title>
+<link rel="canonical" href="https://marynadovhanska.github.io/beauty-studio-salon-ua/">
+<meta property="og:title" content="Beauty Studio — салон краси: волосся, нігті, обличчя">
+<meta property="og:description" content="Стрижки, манікюр, догляд за обличчям, брови й макіяж в одному місці. Опис процедур, ціни та онлайн-заявка. Навчальний проєкт.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marynadovhanska.github.io/beauty-studio-salon-ua/">
+<meta property="og:image" content="https://marynadovhanska.github.io/beauty-studio-salon-ua/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Beauty Studio — салон краси: волосся, нігті, обличчя">
+<meta property="og:site_name" content="Beauty Studio">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Салон краси: жіночі стрижки, укладки й догляд за волоссям, манікюр і педикюр, догляд за шкірою обличчя, оформлення брів і макіяж. Опис процедур, вартість і онлайн-заявка на запис.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2EAE1'/%3E%3Cpath d='M18 52V30a14 14 0 0 1 28 0v22Z' fill='%23EBD8D0' stroke='%237A6557' stroke-width='3'/%3E%3Cpath d='M32 22c-3 7-3 14 0 22' stroke='%237A6557' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#FBF8F4">
@@ -25,6 +37,8 @@ p{margin:0 0 1em}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
 .lead{font-size:clamp(16.5px,1.4vw,18.5px);color:var(--soft);max-width:62ch}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--ink);color:var(--milk);padding:14px 22px;border-radius:999px;font:600 15px Manrope,sans-serif;text-decoration:none}.skip:focus{top:12px}main:focus{outline:none}
+.why .kick{color:#654F42}
 .kick{font-size:14px;color:var(--taupe-d);font-weight:600;margin-bottom:14px;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--milk);font:600 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,transform .25s}
 .btn:hover{background:var(--taupe-d);border-color:var(--taupe-d)}
@@ -38,6 +52,7 @@ p{margin:0 0 1em}a{color:inherit}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Перейти до вмісту</a>
 
 <!-- ===== ШАПКА ===== -->
 <style>
@@ -70,7 +85,7 @@ p{margin:0 0 1em}a{color:inherit}
  <div class="wrap">
   <a class="logo" href="#hero" aria-label="Салон краси — на початок сторінки">Beauty Studio<small>салон краси</small></a>
   <nav class="nav" id="nav" aria-label="Основна навігація">
-   <a href="#directions">Послуги</a><a href="#catalog">Ціни</a><a href="#gallery">Роботи</a><a href="#team">Спеціалісти</a><a href="#cosmetics">Косметика</a><a href="blog/">Блог</a><a href="#faq">Запитання</a><a href="#contacts">Контакти</a>
+   <a href="#directions">Послуги</a><a href="#catalog">Ціни</a><a href="#gallery">Галерея</a><a href="#team">Спеціалісти</a><a href="#cosmetics">Косметика</a><a href="blog/">Блог</a><a href="#faq">Запитання</a><a href="#contacts">Контакти</a>
    <a class="btn" href="#booking">Записатися</a>
   </nav>
   <a class="btn sm" href="#booking">Записатися</a>
@@ -78,7 +93,7 @@ p{margin:0 0 1em}a{color:inherit}
  </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <!-- ===== 1. ПЕРШИЙ ЕКРАН ===== -->
 <style>
 .hero{padding:clamp(28px,5vw,64px) max(5vw,18px) clamp(48px,6vw,88px);background:linear-gradient(180deg,var(--milk) 0%,var(--cream) 100%)}
@@ -274,7 +289,7 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
 </style>
 <section class="band gal" id="gallery" aria-labelledby="gal-h">
  <div class="wrap">
-  <div class="head rv"><div><span class="kick">Роботи майстрів</span><h2 id="gal-h">Галерея</h2></div>
+  <div class="head rv"><div><span class="kick">Ідеї та натхнення</span><h2 id="gal-h">Галерея</h2></div>
    <div class="filters" id="filters" aria-label="Фільтр галереї"></div></div>
   <div class="rail" id="rail" tabindex="0" aria-label="Фотографії робіт, гортайте вбік"></div>
   <div class="railnav"><button id="prev" aria-label="Попередні фото">←</button><button id="next" aria-label="Наступні фото">→</button></div>
@@ -353,7 +368,7 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
   <ol class="sl rv">
    <li><h3>Оберіть послугу</h3><p>Одну або кілька — у каталогі чи прямо у формі.</p></li>
    <li><h3>Ознайомтеся з описом</h3><p>Як проходить процедура, чого очікувати, скільки коштує.</p></li>
-   <li><h3>Залиште заявку</h3><p>Або зателефонуйте чи напишіть у месенджер.</p></li>
+   <li><h3>Залиште заявку</h3><p>Вкажіть ім'я, номер і зручний день. Це займе хвилину.</p></li>
    <li><h3>Узгодьте час</h3><p>Адміністратор зв'яжеться і запропонує вільні вікна.</p></li>
   </ol>
  </div>
@@ -420,7 +435,7 @@ dialog::backdrop{background:rgba(58,48,43,.38);backdrop-filter:blur(3px)}
  <div class="wrap">
   <div class="rv"><span class="kick">Поширені запитання</span><h2 id="faq-h">Перш ніж записатися</h2><p class="lead" style="margin-top:16px">Не знайшли відповіді? Напишіть у коментарі до заявки — вам відповідять.</p></div>
   <div class="qa rv">
-   <details open><summary>Як записатися?</summary><p>Заповніть форму внизу сторінки: ім'я, телефон, послуга і бажаний час. Також можна зателефонувати або написати в месенджер — контакти поруч із формою.</p></details>
+   <details open><summary>Як записатися?</summary><p>Заповніть форму внизу сторінки: ім'я, телефон, послуга і бажаний час. Після цього адміністратор зв'яжеться з вами й узгодить час.</p></details>
    <details><summary>Як дізнатися вартість процедури?</summary><p>Вартість вказана в каталозі поруч із кожною процедурою. Якщо ціна залежить від довжини волосся чи обсягу роботи, адміністратор назве її під час узгодження запису.</p></details>
    <details><summary>Чи можна записатися на декілька послуг?</summary><p>Так, у формі можна позначити кілька послуг одразу. Адміністратор підбере зручний для вас час.</p></details>
    <details><summary>Як обрати потрібну процедуру?</summary><p>Відкрийте «Детальніше» біля процедури: там описано, для кого вона і як проходить. Якщо сумніваєтеся, вкажіть у коментарі, чого хочете досягти, — вам допоможуть обрати.</p></details>
@@ -505,6 +520,7 @@ footer p{color:var(--soft);font-size:15px;max-width:36ch;margin-top:10px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer a{text-decoration:none;color:var(--soft)}footer a:hover{color:var(--ink)}
 footer h3{font:600 14px Manrope;margin-bottom:12px}
+@media(max-width:800px){footer ul{gap:0}footer li a,footer .bottom a{display:flex;align-items:center;min-height:44px}footer .bottom{align-items:center}}
 footer .bottom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:13.5px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .mbar{display:none}
 @media(max-width:800px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}
@@ -516,7 +532,7 @@ footer .bottom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20p
  <div class="wrap">
   <div><a class="logo" href="#hero">Beauty Studio</a><p>Салон краси: волосся, нігті та обличчя в одному просторі, косметика для домашнього догляду.</p><a class="btn sm" href="#booking" style="margin-top:8px;color:var(--milk)">Записатися</a></div>
   <div><h3>Послуги</h3><ul><li><a href="#catalog" data-tab="hair">Волосся</a></li><li><a href="#catalog" data-tab="nails">Манікюр і педикюр</a></li><li><a href="#catalog" data-tab="face">Обличчя, брови, макіяж</a></li><li><a href="#cosmetics">Косметика</a></li></ul></div>
-  <div><h3>Салон</h3><ul><li><a href="#gallery">Роботи</a></li><li><a href="#team">Спеціалісти</a></li><li><a href="blog/">Блог</a></li><li><a href="#faq">Запитання</a></li><li><a href="#contacts">Контакти</a></li></ul></div>
+  <div><h3>Салон</h3><ul><li><a href="#gallery">Галерея</a></li><li><a href="#team">Спеціалісти</a></li><li><a href="blog/">Блог</a></li><li><a href="#faq">Запитання</a></li><li><a href="#contacts">Контакти</a></li></ul></div>
   <div class="bottom"><span>© 2026 Beauty Studio · Навчальний проєкт: ціни, майстри, відгуки та контакти вигадані</span><a href="#top">Нагору ↑</a></div>
  </div>
 </footer>
