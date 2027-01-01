@@ -463,8 +463,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--taupe-d)
 </style>
 <section class="band book" id="booking" aria-labelledby="bk-h">
  <div class="wrap">
-  <form class="form rv" id="form" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-   <input type="hidden" name="form-name" value="booking">
+  <form class="form rv" id="form" name="booking" method="POST" novalidate>
    <input type="hidden" name="services" id="fServices">
    <p hidden><label>Не заповнюйте це поле: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
    <h2 id="bk-h">Запис на процедуру</h2>
@@ -625,8 +624,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-comment]')
 
 // форма
 const today=new Date();$('#fDate').min=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-const NETLIFY=/netlify\.app$/.test(location.hostname);
-if(!NETLIFY)$('#formNote').textContent='Демонстраційна форма навчального проєкту: заявка поки нікуди не надсилається. Після підключення до системи запису тут з\'явиться справжнє підтвердження.';
+// адреса Google Apps Script, який передає заявку в Telegram (токен бота зберігається там, не тут)
+const BOT_URL='https://script.google.com/macros/s/AKfycbybQYO7WOipqffxFVM4PtQbrGs8zYl2FNMzK_Amuni3ptkYEhiKLgx2cJIBYR0_X35wIw/exec';
+$('#formNote').textContent='Навчальний проєкт: салон вигаданий, справжнього запису немає. Не вводьте справжні ім\'я та номер, візьміть вигадані.';
+if(!BOT_URL)$('#formNote').textContent='Демонстраційна форма навчального проєкту: заявка поки нікуди не надсилається. Після підключення до системи запису тут з\'явиться справжнє підтвердження.';
 $('#form').addEventListener('submit',async e=>{
  e.preventDefault();
  if($('#sendBtn').disabled)return;
@@ -643,18 +644,17 @@ $('#form').addEventListener('submit',async e=>{
  sb.disabled=true;sb.textContent='Надсилаємо…';r.className='result';
  let sent=false;
  try{
-  if(NETLIFY){
-   const body=new URLSearchParams(new FormData($('#form'))).toString();
-   const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
-   sent=res.ok;
+  if(BOT_URL){
+   const res=await fetch(BOT_URL,{method:'POST',body:new URLSearchParams(new FormData($('#form'))),signal:AbortSignal.timeout(20000)});
+   sent=res.ok&&(await res.json()).ok===true;
   }
  }catch{}
  sb.disabled=false;sb.textContent='Надіслати заявку';r.className='result show';
  if(sent){
-  r.innerHTML=`<b>Дякуємо, ${name.value.trim().replace(/[&<>"']/g,'')}! Заявку отримано.</b><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Адміністратор зв'яжеться з вами за номером, який ви вказали, щоб узгодити час. Запис вважається підтвердженим після цієї розмови.</p>`;
+  r.innerHTML=`<b>Дякуємо, ${name.value.trim().replace(/[&<>"']/g,'')}! Заявку отримано.</b><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Це навчальний проєкт, тому вам не телефонуватимуть і візит не заплановано. У справжньому салоні адміністратор зв'язався б із вами, щоб узгодити час.</p>`;
   $('#form').reset();chosen.clear();sync();
  }else{
-  r.innerHTML=NETLIFY?'<b>Не вдалося надіслати заявку.</b><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Перевірте з\'єднання й спробуйте ще раз. Або скопіюйте текст заявки й надішліть його салону в месенджер.</p><pre></pre><button type="button" class="btn ghost sm" id="copy">Копіювати заявку</button>':'<b>Заявку не надіслано — це демонстраційна форма навчального проєкту.</b><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Форма ще не підключена до системи запису. Скопіюйте текст заявки й надішліть його салону в месенджер або зателефонуйте.</p><pre></pre><button type="button" class="btn ghost sm" id="copy">Копіювати заявку</button>';
+  r.innerHTML=BOT_URL?'<b>Не вдалося надіслати заявку.</b><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Перевірте з\'єднання й спробуйте ще раз трохи пізніше.</p><pre></pre><button type="button" class="btn ghost sm" id="copy">Копіювати заявку</button>':'<b>Заявку не надіслано — це демонстраційна форма навчального проєкту.</b><p style="margin:6px 0 0;color:var(--soft);font-size:15px">Форма ще не підключена до системи запису. Скопіюйте текст заявки й надішліть його салону в месенджер або зателефонуйте.</p><pre></pre><button type="button" class="btn ghost sm" id="copy">Копіювати заявку</button>';
   r.querySelector('pre').textContent=txt;
   $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#copy').textContent='Скопійовано'}catch{$('#copy').textContent='Виділіть текст і скопіюйте вручну'}};
  }
