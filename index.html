@@ -90,10 +90,11 @@ p{margin:0 0 1em}a{color:inherit}
 .chips a:hover{border-color:var(--taupe)}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .art{position:relative;aspect-ratio:5/6;max-height:640px;width:100%;justify-self:end}
-.hero .art svg{width:100%;height:100%;display:block}
+.hero .art img{width:100%;height:100%;object-fit:cover;object-position:100% 50%;display:block;border-radius:999px 999px 0 0}
 .hero .note{position:absolute;left:-18px;bottom:28px;background:var(--milk);border-radius:14px;padding:14px 18px;box-shadow:0 14px 40px -18px rgba(58,48,43,.35);font-size:14px;max-width:240px}
 .hero .note b{display:block;font:600 19px "Cormorant Garamond",serif}
 @media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .art{order:-1;aspect-ratio:4/3;max-height:none;justify-self:stretch}.hero .note{left:12px;bottom:12px}}
+@media(max-width:560px){.hero .note{display:none}}
 </style>
 <section class="hero" id="hero" aria-labelledby="h1">
  <div class="wrap">
@@ -107,43 +108,7 @@ p{margin:0 0 1em}a{color:inherit}
    <div class="cta"><a class="btn" href="#booking">Записатися</a><a class="btn ghost" href="#catalog">Переглянути послуги й ціни</a></div>
   </div>
   <div class="art">
-   <svg viewBox="0 0 500 600" role="img" aria-label="Ілюстрація: світлий інтер'єр салону краси з арковим дзеркалом, кріслом і вазою">
-    <defs>
-     <linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4ECE3"/><stop offset="1" stop-color="#E9DDD1"/></linearGradient>
-     <linearGradient id="hm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDFA"/><stop offset=".55" stop-color="#F1E6DC"/><stop offset="1" stop-color="#E2D2C4"/></linearGradient>
-     <linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7D2C9"/><stop offset="1" stop-color="#CFB3A6"/></linearGradient>
-     <clipPath id="arch"><path d="M0 600V250A250 250 0 0 1 500 250V600Z"/></clipPath>
-    </defs>
-    <g clip-path="url(#arch)">
-     <rect width="500" height="600" fill="url(#hw)"/>
-     <path d="M310 0 L500 0 L500 600 L170 600 Z" fill="#FFFFFF" opacity=".28"/>
-     <rect y="470" width="500" height="130" fill="#E3D4C6"/>
-     <rect y="468" width="500" height="3" fill="#D6C4B4"/>
-     <!-- дзеркало -->
-     <path d="M88 420V190a92 92 0 0 1 184 0v230Z" fill="#D9C6B6"/>
-     <path d="M98 412V192a82 82 0 0 1 164 0v220Z" fill="url(#hm)"/>
-     <path d="M170 140 L240 412 H210 L150 150Z" fill="#fff" opacity=".45"/>
-     <!-- консоль -->
-     <rect x="60" y="412" width="250" height="12" rx="3" fill="#BFA595"/>
-     <rect x="74" y="424" width="6" height="64" fill="#BFA595"/><rect x="290" y="424" width="6" height="64" fill="#BFA595"/>
-     <rect x="84" y="372" width="18" height="40" rx="5" fill="#F7F1EA"/><rect x="88" y="362" width="10" height="12" rx="2" fill="#9C8676"/>
-     <rect x="108" y="384" width="26" height="28" rx="8" fill="#E8D3CB"/><rect x="112" y="378" width="18" height="8" rx="3" fill="#CDB2A5"/>
-     <ellipse cx="270" cy="408" rx="26" ry="5" fill="#C9B1A3"/><path d="M248 408c0-16 10-22 22-22s22 6 22 22Z" fill="#F7F1EA"/>
-     <!-- ваза з гілкою -->
-     <path d="M372 470c-18 0-22-30-12-52 6-14 6-24 2-30h20c-4 6-4 16 2 30 10 22 6 52-12 52Z" fill="#F7F1EA"/>
-     <path d="M372 392 C368 330 380 280 410 230" stroke="#8D7A6C" stroke-width="2.5" fill="none"/>
-     <path d="M374 350 C352 320 340 300 334 270" stroke="#8D7A6C" stroke-width="2" fill="none"/>
-     <g fill="#B49C8C"><ellipse cx="410" cy="232" rx="12" ry="6" transform="rotate(-40 410 232)"/><ellipse cx="398" cy="262" rx="12" ry="6" transform="rotate(20 398 262)"/><ellipse cx="388" cy="298" rx="11" ry="5" transform="rotate(-30 388 298)"/><ellipse cx="335" cy="272" rx="11" ry="5" transform="rotate(50 335 272)"/><ellipse cx="346" cy="304" rx="11" ry="5" transform="rotate(-10 346 304)"/></g>
-     <!-- крісло -->
-     <ellipse cx="200" cy="560" rx="120" ry="14" fill="#CDB9A9" opacity=".7"/>
-     <rect x="194" y="500" width="12" height="56" fill="#A38D7E"/><ellipse cx="200" cy="556" rx="46" ry="8" fill="#A38D7E"/>
-     <path d="M120 470c0-80 30-108 80-108s80 28 80 108Z" fill="url(#hc)"/>
-     <rect x="106" y="466" width="188" height="40" rx="20" fill="#D7BFB3"/>
-     <path d="M140 400c10-26 30-34 60-34s50 8 60 34" stroke="#F3E5DD" stroke-width="3" fill="none" opacity=".7"/>
-     <!-- лампа -->
-     <path d="M430 0V120" stroke="#9C8676" stroke-width="1.5"/><path d="M406 140a24 22 0 0 1 48 0Z" fill="#F7F1EA"/><ellipse cx="430" cy="140" rx="24" ry="3" fill="#E3D4C6"/>
-    </g>
-   </svg>
+   <img src="assets/img/hero.jpg" alt="Світлий інтер'єр салону: аркові дзеркала, бежеві крісла та велике вікно" width="1280" height="700" fetchpriority="high">
    <div class="note"><b>Три напрямки догляду</b>Волосся, нігті й обличчя — можна поєднати кілька послуг в одній заявці.</div>
   </div>
  </div>
@@ -183,7 +148,7 @@ p{margin:0 0 1em}a{color:inherit}
 .dcard{background:var(--milk);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
 .dcard:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(58,48,43,.4)}
 .dcard .pic{aspect-ratio:4/3;border-radius:0 0 50% 50%/0 0 14% 14%;overflow:hidden}
-.dcard .pic svg{width:100%;height:100%;display:block}
+.dcard .pic img{object-fit:cover;width:100%;height:100%;display:block}
 .dcard .body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
 .dcard ul{margin:0 0 8px;padding:0;list-style:none;color:var(--soft);font-size:15px}
 .dcard li::before{content:"— ";color:var(--taupe)}
@@ -196,26 +161,15 @@ p{margin:0 0 1em}a{color:inherit}
   <div class="head rv"><div><span class="kick">Напрямки</span><h2 id="dirs-h">З чого почнемо?</h2></div><p class="lead" style="margin:0">Оберіть напрямок — відкриється список процедур з описами та вартістю.</p></div>
   <div class="dgrid">
    <article class="dcard rv">
-    <div class="pic"><svg viewBox="0 0 400 300" role="img" aria-label="Ілюстрація: ножиці, гребінець і фен — догляд за волоссям"><rect width="400" height="300" fill="#EBD8D0"/><circle cx="300" cy="70" r="90" fill="#F4E7E0"/><rect y="230" width="400" height="70" fill="#DCC3B8"/><g transform="translate(70 120) rotate(-18)"><rect width="150" height="22" rx="6" fill="#F7F1EA"/><g fill="#F7F1EA">
-     <rect x="8" y="20" width="4" height="26" rx="2"/><rect x="20" y="20" width="4" height="30" rx="2"/><rect x="32" y="20" width="4" height="30" rx="2"/><rect x="44" y="20" width="4" height="30" rx="2"/><rect x="56" y="20" width="4" height="30" rx="2"/><rect x="68" y="20" width="4" height="30" rx="2"/><rect x="80" y="20" width="4" height="30" rx="2"/><rect x="92" y="20" width="4" height="30" rx="2"/><rect x="104" y="20" width="4" height="30" rx="2"/><rect x="116" y="20" width="4" height="30" rx="2"/><rect x="128" y="20" width="4" height="26" rx="2"/></g></g>
-     <g transform="translate(250 150) rotate(30)" fill="none" stroke="#7A6557" stroke-width="4"><circle cx="-14" cy="60" r="14"/><circle cx="14" cy="60" r="14"/><path d="M-6 48 L10 -50 M6 48 L-10 -50" stroke-linecap="round"/></g>
-     <g transform="translate(120 205)"><rect x="0" y="0" width="120" height="36" rx="18" fill="#9C8676"/><rect x="118" y="6" width="22" height="24" rx="4" fill="#7A6557"/><rect x="20" y="30" width="22" height="52" rx="8" fill="#9C8676"/></g></svg></div>
+    <div class="pic"><img src="assets/img/dir-hair.jpg" alt="Майстриня укладає хвилясте волосся" loading="lazy" width="800" height="600"></div>
     <div class="body"><h3>Волосся</h3><ul><li>Жіночі стрижки</li><li>Укладки</li><li>Догляд за волоссям</li></ul><a class="btn ghost sm" href="#catalog" data-tab="hair">Переглянути процедури</a></div>
    </article>
    <article class="dcard rv">
-    <div class="pic"><svg viewBox="0 0 400 300" role="img" aria-label="Ілюстрація: флакони лаку і пилочка — манікюр і педикюр"><rect width="400" height="300" fill="#F2EAE1"/><path d="M0 230h400v70H0z" fill="#E3D4C6"/><circle cx="90" cy="80" r="70" fill="#F8F1EA"/>
-     <g transform="translate(110 120)"><rect x="12" y="0" width="26" height="44" rx="5" fill="#3A302B"/><rect x="0" y="40" width="50" height="70" rx="14" fill="#D9AFA3"/><rect x="8" y="50" width="8" height="40" rx="4" fill="#fff" opacity=".45"/></g>
-     <g transform="translate(180 140)"><rect x="10" y="0" width="22" height="36" rx="5" fill="#9C8676"/><rect x="0" y="32" width="42" height="58" rx="12" fill="#EFE3D9" stroke="#D9C6B6"/></g>
-     <g transform="translate(240 128)"><rect x="12" y="0" width="24" height="40" rx="5" fill="#7A6557"/><rect x="0" y="36" width="48" height="66" rx="13" fill="#B98F82"/><rect x="8" y="46" width="7" height="36" rx="3.5" fill="#fff" opacity=".4"/></g>
-     <rect x="70" y="250" width="240" height="12" rx="6" fill="#C9AE9F" transform="rotate(-6 190 256)"/></svg></div>
+    <div class="pic"><img src="assets/img/dir-nails.jpg" alt="Ніжно-рожевий манікюр" loading="lazy" width="800" height="600"></div>
     <div class="body"><h3>Нігті</h3><ul><li>Манікюр</li><li>Педикюр</li></ul><a class="btn ghost sm" href="#catalog" data-tab="nails">Переглянути процедури</a></div>
    </article>
    <article class="dcard rv">
-    <div class="pic"><svg viewBox="0 0 400 300" role="img" aria-label="Ілюстрація: пензлі, баночка крему і пудрениця — обличчя, брови, макіяж"><rect width="400" height="300" fill="#E9E0D6"/><rect y="230" width="400" height="70" fill="#D8C7B8"/><circle cx="320" cy="90" r="80" fill="#F3ECE4"/>
-     <g transform="translate(70 70) rotate(12)"><rect x="0" y="40" width="12" height="150" rx="6" fill="#7A6557"/><path d="M-4 44 C-6 10 4 -10 6 -14 C8 -10 18 10 16 44Z" fill="#E7D2C9"/></g>
-     <g transform="translate(108 80) rotate(4)"><rect x="0" y="40" width="10" height="140" rx="5" fill="#3A302B"/><path d="M-3 44 L0 6 L10 6 L13 44Z" fill="#C9AE9F"/></g>
-     <g transform="translate(180 170)"><rect x="0" y="22" width="90" height="56" rx="12" fill="#F8F2EC" stroke="#D9C6B6"/><rect x="-4" y="6" width="98" height="22" rx="8" fill="#B49C8C"/></g>
-     <g transform="translate(280 190)"><ellipse cx="40" cy="34" rx="44" ry="12" fill="#C9AE9F"/><ellipse cx="40" cy="28" rx="44" ry="12" fill="#EBD8D0"/><ellipse cx="40" cy="28" rx="30" ry="7" fill="#DDBFB3"/></g></svg></div>
+    <div class="pic"><img src="assets/img/dir-face.jpg" alt="Доглядова процедура для обличчя" loading="lazy" width="800" height="600"></div>
     <div class="body"><h3>Обличчя</h3><ul><li>Догляд за шкірою обличчя</li><li>Оформлення брів</li><li>Макіяж</li></ul><a class="btn ghost sm" href="#catalog" data-tab="face">Переглянути процедури</a></div>
    </article>
   </div>
@@ -644,7 +598,7 @@ function closeDlg(d){d.close?d.close():d.removeAttribute('open')}
 // галерея
 // [іконка, категорія, підпис, тло, фото, джерело]; без фото показується ілюстрація
 const FP='https://www.magnific.com/free-photo/',FA='https://www.magnific.com/free-ai-image/';
-const G=[['mani','Манікюр','Манікюр у ніжних відтінках','#EBD8D0','gal-nails',FP+'graceful-thin-fingers-girl-with-trendy-pastel-nude-manicure-fluffy-soft-sweater-cute-silver-ring-bow_23359593.htm'],['hair','Зачіски','Укладка з легкими хвилями','#E9E0D6','gal-hair',FP+'high-angle-beautiful-bride-getting-ready_31116858.htm'],['skin','Догляд','Догляд за шкірою обличчя','#EFE6DC','gal-face',FP+'top-view-young-beautiful-woman-getting-face-skin-treatment_12112165.htm'],['mkp','Макіяж','Макіяж у рожевих тонах','#F0E4DC','gal-makeup',FA+'beautiful-woman-with-long-hair-pink-makeup_421084448.htm','ai'],['brow','Брови','Оформлення брів','#E3D4C6','gal-brow','https://www.magnific.com/serie/421084674','ai'],['skin','Догляд','Маска для обличчя','#EFE6DC','gal-mask',FP+'young-woman-mask-face-relaxing-spa-salon_8224736.htm'],['hair','Зачіски','Гладке довге волосся','#ECE2D8','gal-hair-sleek',FA+'portrait-beautiful-woman-with-long-sleek-hair_421084694.htm','ai'],['mkp','Макіяж','Сяйливий денний макіяж','#E8DAD2','gal-makeup-glow',FA+'beautiful-woman-with-radiant-skin_421084695.htm','ai'],['hair','Зачіски',"Об'ємна укладка",'#E4D7CB','gal-hair-long',FA+'beautiful-brunette-woman-with-flowing-hair_421084432.htm','ai'],['skin','Догляд','Зволоження шкіри кремом','#EFE6DC','gal-cream',FA+'applying-skincare-cream-face_421084455.htm','ai']];
+const G=[['mani','Манікюр','Манікюр у ніжних відтінках','#EBD8D0','gal-nails',FP+'graceful-thin-fingers-girl-with-trendy-pastel-nude-manicure-fluffy-soft-sweater-cute-silver-ring-bow_23359593.htm'],['hair','Зачіски','Укладка з легкими хвилями','#E9E0D6','gal-hair',FP+'high-angle-beautiful-bride-getting-ready_31116858.htm'],['skin','Догляд','Догляд за шкірою обличчя','#EFE6DC','gal-face',FP+'top-view-young-beautiful-woman-getting-face-skin-treatment_12112165.htm'],['mkp','Макіяж','Макіяж у рожевих тонах','#F0E4DC','gal-makeup',FA+'beautiful-woman-with-long-hair-pink-makeup_421084448.htm','ai'],['brow','Брови','Оформлення брів','#E3D4C6','gal-brow'],['brow','Брови','Природна форма брів','#EDE3D9','gal-brow-natural',FA+'beautiful-woman-with-blonde-hair-green-eyes_418644398.htm','ai'],['mani','Манікюр','Ніжно-рожевий манікюр','#EBD8D0','gal-nails-pink'],['skin','Догляд','Маска для обличчя','#EFE6DC','gal-mask',FP+'young-woman-mask-face-relaxing-spa-salon_8224736.htm'],['hair','Зачіски','Гладке довге волосся','#ECE2D8','gal-hair-sleek',FA+'portrait-beautiful-woman-with-long-sleek-hair_421084694.htm','ai'],['mkp','Макіяж','Макіяж зі стрілками','#F0E4DC','gal-makeup-liner'],['skin','Догляд','Доглянута шкіра','#EFE6DC','gal-skin'],['hair','Зачіски',"Об'ємна укладка",'#E4D7CB','gal-hair-long',FA+'beautiful-brunette-woman-with-flowing-hair_421084432.htm','ai'],['mkp','Макіяж','Макіяж для особливої події','#E8DAD2','gal-makeup-event'],['mani','Манікюр','Догляд за шкірою рук','#E6D0C6','gal-hands'],['mkp','Макіяж','Сяйливий денний макіяж','#E8DAD2','gal-makeup-glow',FA+'beautiful-woman-with-radiant-skin_421084695.htm','ai'],['skin','Догляд','Зволоження шкіри кремом','#EFE6DC','gal-cream',FA+'applying-skincare-cream-face_421084455.htm','ai'],['brow','Брови','Виразні брови, м\'який тон','#E3D4C6','gal-brow-shape']];
 const gImg=g=>g[4]?`<img src="assets/img/${g[4]}.jpg" alt="${g[2]}" loading="lazy" width="800" height="1000">`:ICON[g[0]];
 const ICON={mani:'<svg viewBox="0 0 60 80"><rect x="20" y="0" width="20" height="30" rx="4" fill="#7A6557"/><rect x="8" y="26" width="44" height="52" rx="13" fill="#C9A398"/></svg>',
  hair:'<svg viewBox="0 0 80 80" fill="none" stroke="#7A6557" stroke-width="3"><circle cx="28" cy="64" r="10"/><circle cx="52" cy="64" r="10"/><path d="M34 56 52 6M46 56 28 6" stroke-linecap="round"/></svg>',
@@ -663,7 +617,7 @@ $('#rail').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefa
 renderG();
 
 // спеціалісти
-const T=[['Олена Савчук','Волосся','8 років досвіду','Стрижки, які легко укладати вдома, і м\'які природні хвилі.','team-olena'],['Ірина Мельник','Нігті','6 років досвіду','Охайний манікюр і педикюр, спокійні відтінки та акуратна форма.'],['Софія Бондар','Обличчя','7 років досвіду','Догляд за шкірою з детальною консультацією перед процедурою.','team-sofiia'],['Дарина Коваль','Брови та макіяж','5 років досвіду','Природна форма брів і легкий макіяж, у якому ви схожі на себе.']];
+const T=[['Олена Савчук','Волосся','8 років досвіду','Стрижки, які легко укладати вдома, і м\'які природні хвилі.','team-olena'],['Ірина Мельник','Нігті','6 років досвіду','Охайний манікюр і педикюр, спокійні відтінки та акуратна форма.','team-iryna'],['Софія Бондар','Обличчя','7 років досвіду','Догляд за шкірою з детальною консультацією перед процедурою.','team-sofiia'],['Дарина Коваль','Брови та макіяж','5 років досвіду','Природна форма брів і легкий макіяж, у якому ви схожі на себе.','team-daryna']];
 $('#tg').innerHTML=T.map(t=>`<article class="tc rv"><div class="pp">${t[4]?`<img src="assets/img/${t[4]}.jpg" alt="${t[0]}, майстер" loading="lazy" width="600" height="800">`:`<span aria-hidden="true">${t[0].split(' ').map(w=>w[0]).join('')}</span>`}</div><div><h3>${t[0]}</h3><div class="sp">${t[1]} · ${t[2]}</div><p>${t[3]}</p><a class="btn ghost sm" href="#booking" data-comment="Хочу записатися до майстра: ${t[0]}">Записатися до майстра</a></div></article>`).join('');
 
 // коментар із кнопок
