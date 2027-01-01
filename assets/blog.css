@@ -43,6 +43,7 @@ a{color:inherit}
 .blist{padding:32px max(5vw,18px) clamp(56px,8vw,112px);background:var(--cream)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{background:var(--milk);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .35s,box-shadow .35s}
+.card[hidden]{display:none}
 .card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(58,48,43,.4)}
 .card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--powder)}
 .card .b{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
